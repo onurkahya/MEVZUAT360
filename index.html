@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b62">
+  <meta name="description" content="MEVZUAT360 başlangıç sayfası">
+  <title>MEVZUAT360</title>
+  <style>
+    :root{color-scheme:light;--navy:#123b62;--accent:#1573b8;--text:#183349;--muted:#536779;--line:#dce5ed;--bg:#f5f8fb}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;flex-direction:column;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+    .wrap{width:min(100% - 2.5rem,52rem);margin-inline:auto}header{background:var(--navy);color:white;padding:1rem 0}
+    .brand{font-size:1.35rem;font-weight:750;letter-spacing:.025em}.brand span{color:#b9e0ff}main{flex:1;display:grid;align-content:center;padding-block:clamp(3rem,8vw,7rem)}
+    .eyebrow{color:var(--accent);font-size:.8rem;letter-spacing:.12em;font-weight:750}
+    h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.1;margin:.6rem 0 1rem;letter-spacing:-.035em}
+    .intro{font-size:1.1rem;max-width:42rem;color:var(--muted);margin-bottom:2rem}.panel{padding:clamp(1rem,4vw,1.75rem);background:white;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:.65rem}
+    .panel h2{font-size:1rem;margin:0;color:var(--muted)}.panel p{font-size:1.25rem;font-weight:650;margin:.5rem 0 1rem}a{color:#115e98;font-weight:650}
+    a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}.note{color:var(--muted);font-size:.86rem;margin-top:1rem}
+    footer{border-top:1px solid var(--line);padding:1.25rem 0;font-size:.8rem;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <header><div class="wrap brand">MEVZUAT<span>360</span></div></header>
+  <main class="wrap">
+    <section aria-labelledby="welcome">
+      <p class="eyebrow">MEVZUAT KÜTÜPHANESİ</p>
+      <h1 id="welcome">Mevzuata tek noktadan erişim.</h1>
+      <p class="intro">MEVZUAT360'ın altyapı kurulumu devam ediyor. Mevzuat kütüphanesi henüz kullanıma açılmamıştır.</p>
+      <div class="panel">
+        <h2>İlk pilot mevzuat</h2>
+        <p>Fiyat Etiketi Yönetmeliği</p>
+        <a href="https://www.mevzuat.gov.tr/" target="_blank" rel="noopener noreferrer">Resmî mevzuat kaynağı ↗</a>
+      </div>
+      <p class="note">Bu sayfa altyapı ve yayın testi içindir; güncel mevzuat metni resmî kaynaktan kontrol edilmelidir.</p>
+    </section>
+  </main>
+  <footer><div class="wrap">MEVZUAT360 · v0.1 · 28.12.2026</div></footer>
+</body>
+</html>
