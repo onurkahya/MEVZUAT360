@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GIT-003 geçici bağlantı testi</title><style>body{font:16px system-ui;max-width:720px;margin:2rem auto;padding:0 1rem}button{padding:.65rem 1rem}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style></head>
+<body><h1>MEVZUAT360 GIT-003 geçici test</h1><p>Yalnızca geçici test tablosu. Gerçek mevzuat verisi içermez.</p><button id="run">Testleri çalıştır</button><pre id="out" aria-live="polite">Bekliyor.</pre>
+<script type="module">
+import {supabaseConfig as c} from './assets/js/config.js';
+const base=c.url+'/rest/v1/mevzuat360_git003_probe_20261228';
+const button=document.getElementById('run'),out=document.getElementById('out');
+const headers={'apikey':c.publishableKey,'Content-Type':'application/json','Prefer':'return=representation'};
+function line(v){out.textContent+=v+String.fromCharCode(10);}
+async function req(method,path='',body){const res=await fetch(base+path,{method,headers,credentials:'omit',...(body!==undefined?{body:JSON.stringify(body)}:{})});let data;try{data=await res.json();}catch{data=null;}return {status:res.status,ok:res.ok,data};}
+function readOk(r){return r.status===200&&Array.isArray(r.data)&&r.data.length===1&&r.data[0].id===1&&r.data[0].message==='MEVZUAT360 GIT-003 OK';}
+function denied(r){return [401,403].includes(r.status)&&r.data?.code==='42501';}
+button.onclick=async()=>{button.disabled=true;out.textContent='';let pass=0;try{const a=await req('GET','?select=id,message&order=id');let p=readOk(a);pass+=Number(p);line('Okuma: '+(p?'BAŞARILI':'BAŞARISIZ')+' | HTTP '+a.status+' | '+JSON.stringify(a.data));if(!p){line('Yazma testleri durduruldu.');return;}for(const [name,m,path,body] of [['Ekleme','POST','',{id:2,message:'unauthorized'}],['Değiştirme','PATCH','?id=eq.1',{message:'unauthorized'}],['Silme','DELETE','?id=eq.1']]){const r=await req(m,path,body);p=denied(r);pass+=Number(p);line(name+' engeli: '+(p?'BAŞARILI':'BAŞARISIZ')+' | HTTP '+r.status+' | '+(r.data?.code||'kod yok'));}const b=await req('GET','?select=id,message&order=id');p=readOk(b);pass+=Number(p);line('Veri bütünlüğü: '+(p?'BAŞARILI':'BAŞARISIZ')+' | HTTP '+b.status+' | '+JSON.stringify(b.data));line('SONUÇ: '+pass+'/5');}catch(e){line('Bağlantı hatası: '+e.message);}finally{button.disabled=false;}};
+</script></body></html>
