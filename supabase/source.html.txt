@@ -1,0 +1,545 @@
+
+
+<div class="WordSection1">
+
+<p class="MsoNormal" align="center" style="text-align:center"><b><span style="font-size:11.0pt">FİYAT ETİKETİ YÖNETMELİĞİ</span></b></p>
+
+<p class="MsoNormal" align="center" style="text-align:center"><b><span style="font-size:11.0pt">&nbsp;</span></b></p>
+
+<p class="MsoNormal" align="center" style="text-align:center"><b><span style="font-size:11.0pt">BİRİNCİ BÖLÜM</span></b></p>
+
+<p class="MsoNormal" align="center" style="text-align:center"><b><span style="font-size:11.0pt">Amaç, Kapsam, Dayanak ve Tanımlar</span></b></p>
+
+<p class="MsoNormal" align="center" style="text-align:center"><b><span style="font-size:11.0pt">&nbsp;</span></b></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><b><span style="font-size:11.0pt">Amaç</span></b></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><b><span style="font-size:11.0pt">MADDE 1 –</span></b><span style="font-size:11.0pt">
+(1) Bu Yönetmeliğin amacı; perakende olarak satışa sunulan mal ve hizmetlerin etiket,
+tarife ve fiyat listelerinin şekli, içeriği, kullanılması ile indirimli satışlara
+ilişkin usul ve esasları düzenlemektir.</span></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><b><span style="font-size:11.0pt">Kapsam</span></b></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><b><span style="font-size:11.0pt">MADDE 2 –</span></b><span style="font-size:11.0pt">
+(1) Bu Yönetmelik, tüketicilere sunulan mal ve hizmetlere ilişkin etiket,
+tarife ve fiyat listelerini kapsar.</span></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><b><span style="font-size:11.0pt">Dayanak</span></b></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><b><span style="font-size:11.0pt">MADDE 3 –</span></b><span style="font-size:11.0pt">
+(1) Bu Yönetmelik, 7/11/2013 tarihli ve 6502 sayılı Tüketicinin Korunması
+Hakkında Kanunun 54 üncü ve 84 üncü maddelerine dayanılarak hazırlanmıştır.</span></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><b><span style="font-size:11.0pt">Tanımlar</span></b></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><b><span style="font-size:11.0pt">MADDE 4 – </span></b><span style="font-size:11.0pt">(1)
+Bu Yönetmelikte geçen;</span></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><span style="font-size:11.0pt">a) Açık halde satılan mal: Önceden paketlenmeksizin,
+tüketicinin hazır bulunduğu bir ortamda ölçülerek satılan malı,</span></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><span style="font-size:11.0pt">b) <b>(Değişik:RG-18/2/2022-31754)<sup>(2) </sup></b>Bakanlık:
+Ticaret Bakanlığını,</span></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><span style="font-size:11.0pt">c) <b>(Değişik:RG-18/2/2022-31754)<sup>(2) </sup></b>Fiyat
+etiketi: Satıcı tarafından perakende satışa arz edilen mallara ilişkin olarak
+Yönetmelik ile belirlenen zorunlu hususlar hakkında tüketicileri bilgilendirme
+amacı ile kullanılan etiketi,</span></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><span style="font-size:11.0pt">ç) Hizmet: Bir ücret veya menfaat karşılığında yapılan
+ya da yapılması taahhüt edilen mal sağlama dışındaki her türlü tüketici
+işleminin konusunu,</span></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><span style="font-size:11.0pt">d) İndirimli satış: Mevsim değişmeleri, mal
+stoklarının eritilmesi, işletmenin açılması, kapanması, devredilmesi,
+tasfiyesi, işyeri adresi veya faaliyet konusu değişikliği ve benzeri nedenlerle
+indirim yapıldığını gösteren bir ibare ile gerçekleştirilen satışı,</span></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><span style="font-size:11.0pt">e) Kanun: Tüketicinin Korunması Hakkında Kanunu,</span></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><span style="font-size:11.0pt">f) Mal: Alışverişe konu olan; taşınır eşya, konut veya
+tatil amaçlı taşınmaz mallar ile elektronik ortamda kullanılmak üzere
+hazırlanan yazılım, ses, görüntü ve benzeri her türlü gayri maddi malları,</span></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><span style="font-size:11.0pt">g) <b>(Değişik:RG-18/2/2022-31754)<sup>(2) </sup></b>Malın
+birim fiyatı: Bir malın ticari teamül ile yerleşmiş satış usul ve şekillerine
+göre adet, uzunluk, ağırlık, alan veya hacim ölçülerinden malın türüne uygun
+olan ölçü biriminin net miktarıyla ifade edilen tüm vergiler dâhil fiyatını,</span></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><span style="font-size:11.0pt">ğ) Malın üretim yeri: Malın üretildiği ülkeyi,</span></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><span style="font-size:11.0pt">h) <b>(Değişik:RG-18/2/2022-31754)<sup>(2) </sup></b>Satış
+fiyatı: Satılan bir malın net miktarı üzerinden hesaplanan tüm vergiler dahil
+peşin fiyatını veya sunulan hizmetin tüm vergiler dahil peşin fiyatını,</span></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><span style="font-size:11.0pt">ı) Sağlayıcı: Kamu tüzel kişileri de dâhil olmak üzere
+ticari veya mesleki amaçlarla tüketiciye hizmet sunan ya da hizmet sunanın
+adına ya da hesabına hareket eden gerçek veya tüzel kişiyi,</span></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><span style="font-size:11.0pt">i) Satıcı: Kamu tüzel kişileri de dâhil olmak üzere
+ticari veya mesleki amaçlarla tüketiciye mal sunan ya da mal sunanın adına ya
+da hesabına hareket eden gerçek veya tüzel kişiyi,</span></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><span style="font-size:11.0pt">j) Tarife ve fiyat listesi: Mal veya hizmetin satış
+fiyatı hakkında tüketicileri bilgilendirmek üzere kullanılan listeyi,</span></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><span style="font-size:11.0pt">k) Tüketici: Ticari veya mesleki olmayan amaçlarla
+hareket eden gerçek veya tüzel kişiyi,</span></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><span style="font-size:11.0pt">l) <b>(Ek:RG-27/7/2019-30844) </b>Yerli
+üretim:&nbsp;17/4/1957&nbsp;tarihli ve 6948 sayılı Sanayi Sicili Kanununun 1 inci
+maddesinin birinci fıkrasında belirtilen işletmeler tarafından Türkiye’de
+üretilen mallar, Türkiye’de üretilen el ve ev sanatları ürünleri ile 27/10/1999
+tarihli ve 4458 sayılı Gümrük Kanununun 18 inci maddesinde sayılan ürünlerden
+Türkiye’de elde edilen veya üretilen malları,</span></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:1.0cm"><span style="font-size:11.0pt">m) <b>(Ek:RG-27/7/2019-30844) </b>Yerli üretim logosu:
+Üretim yeri Türkiye olan mallar için Bakanlıkça tespit ve ilan edilen
+şekil,&nbsp;logo&nbsp;veya işareti,</span></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:1.0cm"><span style="font-size:11.0pt">n) <b>(Ek:RG-18/2/2022-31754)<sup>(2) </sup></b>Net
+miktar: Ambalajlı malın, ambalaj malzemesi ve mal ile birlikte ambalajlanan
+diğer malzemeler hariç miktarını,</span></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:1.0cm"><span style="font-size:11.0pt">o) <b>(Ek:RG-11/10/2025-33044)</b> Dara: Açık halde
+satılan malın birlikte tartıldığı plastik poşet,&nbsp;streç&nbsp;film ve kese&nbsp;kağıdı&nbsp;gibi
+malın birim fiyatını etkilemeyecek nitelikteki ambalajlar hariç olmak üzere
+malın birlikte tartıldığı kabın ağırlığını,</span></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:1.0cm"><span style="font-size:11.0pt">ö)&nbsp;<b>(Ek:RG-11/10/2025-33044) </b>Karekod: Fiyat
+listesine erişimi sağlayan görseli,</span></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:1.0cm"><span style="font-size:11.0pt">ifade eder.</span></p>
+
+<p class="MsoNormal" align="center" style="text-align:center"><b><span style="font-size:11.0pt">İKİNCİ BÖLÜM</span></b></p>
+
+<p class="MsoNormal" align="center" style="text-align:center"><b><span style="font-size:11.0pt">Genel Esaslar</span></b></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><b><span style="font-size:11.0pt">Etiket bulundurma zorunluluğu</span></b></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><b><span style="font-size:11.0pt">MADDE 5 –</span></b><span style="font-size:11.0pt">
+(1) <b>(Değişik:RG-27/7/2019-30844)</b> Satıcı tarafından perakende satışa arz edilen
+malların veya ambalajlarının yahut kaplarının üzerine kolaylıkla görülebilir ve
+okunabilir şekilde yazılı, dijital veya elektronik etiket konulması; etiket
+konulması mümkün olmayan hâllerde aynı bilgileri kapsayan listelerin
+görülebilir ve okunabilir şekilde uygun yerlere asılması zorunludur.</span></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><span style="font-size:11.0pt">(2) Etiket ve listelerde aşağıda yer alan hususların
+bulunması <b>(Ek ibare:RG-18/2/2022-31754)<sup>(2) </sup></b><u>ve Türkçe
+yazılması</u><b> </b>zorunludur:</span></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><span style="font-size:11.0pt">a) Malın üretim yeri,</span></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><span style="font-size:11.0pt">b) Malın ayırıcı özelliği,</span></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><span style="font-size:11.0pt">c) Malın tüm vergiler dâhil satış fiyatı,</span></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><span style="font-size:11.0pt">ç) Malın birim fiyatı.</span></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><span style="font-size:11.0pt">d) <b>(Ek:RG-18/9/2018-30539)<sup>(1)</sup></b><sup> </sup>Malın
+satış fiyatı ve birim fiyatının uygulanmaya başlandığı tarih,</span></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><span style="font-size:11.0pt">e) <b>(Ek:RG-18/9/2018-30539)<sup>(1) </sup></b>Üretim
+yeri Türkiye olan mallar için Bakanlıkça tespit ve ilan edilen şekil, logo veya
+işaret.</span></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><span style="font-size:11.0pt">f) <b>(Ek:RG-18/2/2022-31754)<sup>(2)</sup> </b>Ambalajlı
+malın satış fiyatından ayrı olarak ambalajın teslimine ve iadesine ilişkin
+depozito bedeli var ise söz konusu bedelin tutarı.</span></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><span style="font-size:11.0pt">(3) İthal edilmiş mallara ait etiketlerde; malın
+üretildiği ülke isminin Türkçe yazılması zorunludur.</span></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><span style="font-size:11.0pt">(4) Cam, naylon, karton, kâğıt ve bunlara benzer
+maddelerden oluşan kutu, kova, şişe, kavanoz, poşet, torba ve benzeri
+ambalajlar içinde tüketiciye satılan malların etiketlerinde; satış fiyatları
+ile birim fiyatlarının <b>(Mülga ibare:RG-27/7/2019-30844)</b> (…)<b> </b>kolaylıkla
+görülebilir ve okunabilir şekilde yazılması zorunludur.</span></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><span style="font-size:11.0pt">(5) Açık halde satılan mallara ilişkin etiketlerde
+satış fiyatı yerine sadece birim fiyatının yer alması yeterlidir.</span></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><span style="font-size:11.0pt">(6) Malın birim fiyatının satış fiyatıyla aynı olması
+halinde birim fiyatının belirtilmesine gerek yoktur.</span></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><span style="font-size:11.0pt">(7) <b>(Ek:RG-27/7/2019-30844)</b> Hizmetlerin tarife
+ve fiyatlarını gösteren listeler de bu madde hükmüne göre düzenlenerek asılır.
+Hizmetlere ilişkin tarifelerde hizmetin ayırıcı özelliği, tüm vergiler dâhil
+satış fiyatı ve bu fiyatın uygulanmaya başlandığı tarihin belirtilmesi
+yeterlidir.</span></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><span style="font-size:11.0pt">(8) <b>(Ek:RG-27/7/2019-30844)</b> Yerli üretim logosu
+bulunan etiketlerde ve fiyat listelerinde ayrıca üretim yerinin belirtilmesine
+gerek yoktur.</span></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><b><span style="font-size:11.0pt">Etiket zorunluluğu olmayan mallar <sup>(3)</sup></span></b></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><b><span style="font-size:11.0pt">MADDE 6 –</span></b><span style="font-size:11.0pt">
+(1) Üzerinde veya ambalajında, etikette aranılan hususlar basılı olarak açıkça
+yazılı bulunan mallarla, kitap, dergi ve gazete gibi üzerinde fiyatı
+belirtilmiş olan mallarda ve arttırma suretiyle veya özel kanunlarına göre
+satışı yapılan mallarda etiket bulundurulması zorunlu değildir.</span></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><span style="font-size:11.0pt">(2) <b>(Ek:RG-11/10/2025-33044)</b> Kitap, dergi ve
+gazete gibi malların satış fiyatı bilgisi için elektronik cihazlar da
+kullanılabilir. Söz konusu cihazların çalışır halde, kolaylıkla ulaşılabilir
+bir noktada olması ve yeterli sayıda bulundurulması zorunludur.</span></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><span style="font-size:11.0pt">(3) Satış fiyatı, ulusal veya uluslararası borsa veya
+benzeri kurum ya da kuruluşlarca ya da ticari örf ve adetlere göre belirlenen
+ve uygulanan kıymetli taş veya madenlerden yapılmış mallarda da etiket ve liste
+koyma zorunluluğu bulunmamakla birlikte bu malların cinslerine göre birim satış
+fiyatları; bu Yönetmelik hükümlerine aykırı olmamak üzere, satışa arz edildikleri
+işyerinin uygun bir yerinde kolaylıkla görülebilir ve okunabilir bir şekilde
+gösterilir. Bu satış fiyatlarına işçilik bedelinin dahil olup olmadığı ayrıca
+belirtilir.</span></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><b><span style="font-size:11.0pt">Etiketin konuluş biçimi ve yeri</span></b></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><b><span style="font-size:11.0pt">MADDE 7 – </span></b><span style="font-size:11.0pt">(1)
+Perakende olarak satışa arz edilen mallara konulması zorunlu olan etiketler;
+malın niteliğine, malın satışa sunulduğu yerin büyüklüğüne, ticari usul ve
+adetlere göre malın veya <b>(Ek ibare:RG-18/2/2022-31754)<sup>(2) </sup></b><u>ambalajının
+yahut kaplarının üzerine;</u> aynı nitelikteki mal gruplarının veya raflarının
+üzerine konulmak, dikilmek, zımbalanmak, yapıştırılmak, bunlara herhangi bir
+bağ ile tutturulmak veya asılmak suretiyle kullanılır.</span></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><b><span style="font-size:11.0pt">Tarife ve fiyat listesi</span></b></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><b><span style="font-size:11.0pt">MADDE 8 –</span></b><span style="font-size:11.0pt"> <b>(Değişik:RG-11/10/2025-33044)</b>
+</span></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><span style="font-size:11.0pt">(1) Hizmetlerin özelliğine ve tüketiciye sunuluş
+biçimine göre, tarife ve fiyat listelerine ilişkin belge, levha, pano ve
+benzerleri hizmetin sunulduğu işyerinde, ayrıca lokanta, restoran,&nbsp;kafe,
+pastane ve benzeri yiyecek ve içecek hizmeti sunulan işyerlerinde ise işyerinin
+giriş kapısının önüne, giriş kapısının birden fazla olması durumunda her bir
+kapı için ayrı&nbsp;ayrı&nbsp;olacak şekilde ve hizmet sunulan masaların
+üstüne, tüketiciler tarafından kolaylıkla görülebilir ve okunabilir şekilde
+asılır, takılır veya konulur.</span></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><span style="font-size:11.0pt">(2) Lokanta, restoran,&nbsp;kafe, pastane ve benzeri
+yiyecek ve içecek hizmeti sunulan işyerlerindeki masalarda fiyat listeleri
+tüketicilere&nbsp;karekod&nbsp;ile de gösterilebilir. Ancak tüketicinin talep
+etmesi halinde fiyat listesinin ayrıca verilmesi zorunludur.</span></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><span style="font-size:11.0pt">(3) Hizmete sunulan tüm ürünlerin, tarife ve fiyat
+listelerinde yer alması zorunludur.</span></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><span style="font-size:11.0pt">(4) Birinci, ikinci ve üçüncü fıkrada belirtilen
+hususlara aykırı hareket edilmesi durumunda, aykırılık sayısının
+belirlenmesinde fiyat listelerinde eksik veya hatalı belirtilen ürün sayısı
+dikkate alınır.</span></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><span style="font-size:11.0pt">(5) Kamuoyunun aydınlatılması ve tüketicinin fiyatlara
+erişebilmesine imkân sağlanması amacıyla; lokanta, restoran,&nbsp;kafe, pastane
+ve benzeri yiyecek ve içecek hizmeti sunulan işyerleri, fiyat listelerine
+ilişkin verileri kurulacak olan sisteme aktarmakla yükümlüdür. Bu veriler
+ilgili kurum, kuruluş ve kamuoyuyla paylaşılabilir. Sisteme veri aktarmakla
+yükümlü olan işyerlerine yönelik&nbsp;kriterler&nbsp;ile veri aktarımına
+ilişkin usul ve esaslar Bakanlıkça belirlenir. Kriterleri belirlenen işyerleri,
+veri aktarımına ilişkin usul ve esasların Bakanlığın resmî internet sitesinde
+ilan edilmesine müteakip fiyat listelerini üç ay içerisinde sisteme aktarmak
+zorundadır.</span></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><span style="font-size:11.0pt">(6) <b><span style="color:black">(Değişik:RG-30/1/2026-33153)</span></b>
+Tarife ve fiyat listesinde gösterilen fiyatların dışında herhangi bir isim
+altında başka bir ücret alınması hâlinde, bunun tarife ve fiyat listesinde
+gösterilmesi zorunludur. Ancak lokanta, kafe, restoran, pastane ve benzeri
+yiyecek ve içecek hizmeti sunulan işyerlerinde, 22/5/2003 tarihli ve 4857
+sayılı İş Kanununun 51 inci maddesi hükmü saklı kalmak kaydıyla; tüketiciden
+servis ücreti, masa ücreti, kuver ücreti ve benzeri herhangi bir isim altında
+ilave ödeme talep edilemez.</span></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><b><span style="font-size:11.0pt">Etiket, tarife ve fiyat listelerinin biçim ve kapsamı <sup>(4)</sup></span></b></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><b><span style="font-size:11.0pt">MADDE 9 –</span></b><span style="font-size:11.0pt">
+(1) Etiketlerin <b>(Ek ibare:RG-18/9/2018-30539)<sup>(1)</sup></b><u>, tarife
+ve fiyat listelerinin</u> üzerindeki rakam ve harflerin; okunabilir, düzgün,
+eksiksiz, gerçeğe uygun, yeterli büyüklükte ve başka rakam, kelime ve
+işaretlerle karışıklığa sebebiyet vermeyecek şekilde olması, yanıltıcı ve
+aldatıcı bilgiler içermemesi zorunludur. Etiketlerin <b>(Ek
+ibare:RG-18/9/2018-30539)<sup>(1)</sup></b> <u>, tarife ve fiyat listelerinin</u>
+tüketiciler tarafından kolaylıkla görülebilecek, okunabilecek ve hangi mala ait
+olduğu açıkça belli olacak şekilde konulması gerekir.</span></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><span style="font-size:11.0pt">(2) <b>(Ek:RG-11/10/2025-33044)</b> Açık halde satılan
+ürünlerin net miktarı belirlenirken daranın düşürülmesi zorunludur.</span></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><span style="font-size:11.0pt">(3) Tarife ve fiyatları, meslek kuruluşları veya
+mevzuatına göre bu konuda yetkili bulunan kurum ya da kuruluşlarca belirlenen
+hizmetlere ilişkin tarife ve fiyat listelerini içeren belge, levha, pano ve
+benzerleri, bu Yönetmelik hükümlerine aykırı olmamak kaydıyla ilgili kurum ve
+kuruluşlarca belirli tip ve ebatta hazırlanabilir.</span></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><span style="font-size:11.0pt">(4) Yurt dışında ifa edilmesi öngörülen paket tur ve
+eğitim hizmetleri ile yurt dışına yönelik ulaşım ve konaklama hizmetlerinin
+fiyat listeleri hariç olmak üzere, etiket ve listelerde satış fiyatlarının;
+‘Türk Lirası’, ‘TL’ veya ‘</span><a href="http://www.tcmb.gov.tr/yeni/iletisimgm/TLSimge/TLSimge.jp"><i><span style="font-size:11.0pt"><img border="0" width="9" height="12" src="7.5.19819_dosyalar/image001.png"></span></i></a><span style="font-size:
+11.0pt">’ simgesi şeklinde yazılması zorunludur.</span></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><span style="font-size:11.0pt">(5) Bakanlık, gerektiğinde etiket, tarife ve fiyat
+listelerinin, şekil, boyut, cinsleri ile benzeri hususları tespit ve ilan eder.</span></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><b><span style="font-size:11.0pt">Malın veya hizmetin satış fiyatı</span></b></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><b><span style="font-size:11.0pt">MADDE 10 –</span></b><span style="font-size:11.0pt">
+(1) Malın satış fiyatı ile kasa fiyatı arasında fark olması durumunda tüketici
+lehine olan fiyat uygulanır.</span></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><span style="font-size:11.0pt">(2) Bir malın veya hizmetin miktar, sayı, ebat ve benzeri
+farklı birimlerden satışı yapıldığı takdirde, her birime uygulanan fiyatlar,
+etiketlerde, tarife ve fiyat listelerinde ayrı ayrı gösterilir.</span></p>
+
+<p class="MsoNormal" align="center" style="text-align:center"><b><span style="font-size:11.0pt">ÜÇÜNCÜ BÖLÜM</span></b></p>
+
+<p class="MsoNormal" align="center" style="text-align:center"><b><span style="font-size:11.0pt">Çeşitli ve Son Hükümler</span></b></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><b><span style="font-size:11.0pt">İndirimli satışlar</span></b></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><b><span style="font-size:11.0pt">MADDE 11 –</span></b><span style="font-size:11.0pt">
+(1) <b>(Değişik:RG-18/2/2022-31754)<sup>(2) </sup></b>İndirimli satışa konu
+edilen mal veya hizmetin indirimli satış fiyatı, indirimden önceki fiyatı,
+tarife ve fiyat listeleri ile etiketlerinde gösterilir. <b>(Değişik ikinci ve
+üçüncü cümle:RG-11/10/2025-33044)</b> İndirimli satışa konu edilen mal veya
+hizmetin indirimden önceki satış fiyatının tespitinde, mal satışlarında
+indirimin uygulandığı tarihten önceki on gün içinde uygulanan en düşük fiyatı
+esas alınır. Meyve ve sebze gibi çabuk bozulabilen mallar ile hizmetlere
+ilişkin etiket, tarife ve fiyat listelerinde indirim miktarı veya oranı
+hesaplanırken indirimli fiyattan bir önceki fiyat esas alınır. Bu hususlara
+ilişkin ispat külfeti satıcı veya sağlayıcıya aittir.</span></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><span style="font-size:11.0pt">(2) Fiyat indirimine giren mal veya hizmetin etiket,
+tarife ve fiyat listelerinde, bu Yönetmeliğe göre yer alması gereken hususlara
+ek olarak, indirimli satış fiyatının, bu Yönetmelik hükümlerine aykırı olmamak
+üzere malın veya hizmetin indirim öncesi satış fiyatıyla birlikte <b>(Değişik
+ibare:RG-27/7/2019-30844)</b> <u>, görülebilir ve okunabilir şekilde</u>
+gösterilmesi zorunludur.</span></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><span style="font-size:11.0pt">(3) Bir işletmenin, açılması, devredilmesi, işyeri
+adresi veya faaliyet konusu değişikliği nedeniyle yapacağı indirimli satışların
+süresi üç ayı, 13/1/2011 tarihli ve 6102 sayılı Türk Ticaret Kanunu hükümlerine
+göre tasfiye durumunda ise altı ayı geçemez.</span></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><b><span style="font-size:11.0pt">Toptan ve perakende satışların birlikte yapıldığı
+durumlar</span></b></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><b><span style="font-size:11.0pt">MADDE 12 –</span></b><span style="font-size:11.0pt">
+(1) Toptan ve perakende satışların birlikte yapıldığı yerlerde, perakende
+satışlar hakkında bu Yönetmelik hükümleri uygulanır.</span></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><b><span style="font-size:11.0pt">Denetim</span></b></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><b><span style="font-size:11.0pt">MADDE 13 –</span></b><span style="font-size:11.0pt">
+(1) Bakanlık, belediyeler ve ilgili odalar bu Yönetmelik hükümlerinin
+uygulanması ve izlenmesine ilişkin işleri yürütmekle görevlidir. Bu Yönetmeliğe
+aykırı uygulamaların tespit edilmesi halinde, tespit edilen aykırılık, gereği
+yapılmak üzere aykırı uygulamayı yapanın merkezinin bulunduğu valiliğe
+gönderilir.</span></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><b><span style="font-size:11.0pt">Yürürlükten kaldırılan yönetmelik</span></b></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><b><span style="font-size:11.0pt">MADDE 14 –</span></b><span style="font-size:11.0pt">
+(1) 13/6/2003 tarihli ve 25137 sayılı Resmî Gazete’de yayımlanan Etiket, Tarife
+ve Fiyat Listeleri Yönetmeliği yürürlükten kaldırılmıştır.</span></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><b><span style="font-size:11.0pt">Yürürlük</span></b></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><b><span style="font-size:11.0pt">MADDE 15 –</span></b><span style="font-size:11.0pt">
+(1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer.</span></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><b><span style="font-size:11.0pt">Yürütme</span></b></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><b><span style="font-size:11.0pt">MADDE 16 –</span></b><span style="font-size:11.0pt"> <b>(Değişik:RG-11/10/2025-33044)
+</b></span></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><span style="font-size:11.0pt">(1) Bu Yönetmelik hükümlerini Ticaret Bakanı yürütür.</span></p>
+
+<p class="MsoNormal" style="text-align:justify;text-indent:28.3pt"><span style="font-size:11.0pt">________________</span></p>
+
+<p class="MsoListParagraph" style="margin-left:0cm;text-align:justify;text-indent:
+1.0cm"><i>(1)</i><i><span style="font-size:7.0pt;font-family:&quot;Times New Roman&quot;,serif">
+</span>Bu değişiklik yayımı tarihinden on beş gün sonra yürürlüğe girer.</i></p>
+
+<p class="MsoListParagraph" style="margin-left:0cm;text-align:justify;text-indent:
+1.0cm"><i>(2) Bu değişiklik 1/3/2022 tarihinde yürürlüğe girer.</i></p>
+
+<p class="MsoListParagraph" style="margin-left:0cm;text-align:justify;text-indent:
+1.0cm"><i>(3) 11/10/2025 tarihli ve 33044 sayılı Resmî Gazete’de yayımlanan
+değişiklik ile bu maddeye birinci fıkradan sonra gelmek üzere fıkra eklenmiş ve
+diğer fıkra buna göre teselsül ettirilmiştir.</i></p>
+
+<p class="MsoListParagraph" style="margin-left:0cm;text-align:justify;text-indent:
+1.0cm"><i>(4) 11/10/2025 tarihli ve 33044 sayılı Resmî Gazete’de yayımlanan
+değişiklik ile bu maddeye birinci fıkradan sonra gelmek üzere fıkra eklenmiş ve
+diğer fıkralar buna göre teselsül ettirilmiştir.</i></p>
+
+<p class="MsoNormal" style="text-align:justify"><i>&nbsp;</i></p>
+
+<div align="center">
+
+<table class="MsoNormalTable" border="0" cellspacing="0" cellpadding="0" style="border-collapse:collapse">
+ <tbody><tr>
+  <td width="56" rowspan="5" valign="top" style="width:41.65pt;border:solid windowtext 1.0pt;
+  padding:0cm 5.4pt 0cm 5.4pt">
+  <p class="MsoNormal" style="text-indent:1.0cm"><span style="font-size:11.0pt">&nbsp;</span></p>
+  </td>
+  <td width="480" colspan="2" style="width:360.0pt;border:solid windowtext 1.0pt;
+  border-left:none;padding:0cm 5.4pt 0cm 5.4pt">
+  <p class="MsoNormal" align="center" style="text-align:center;text-indent:1.0cm"><b><span style="font-size:11.0pt">Yönetmeliğin Yayımlandığı Resmî Gazete’nin</span></b></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="240" style="width:180.0pt;border-top:none;border-left:none;
+  border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 5.4pt 0cm 5.4pt">
+  <p class="MsoNormal" align="center" style="text-align:center;text-indent:1.0cm"><b><span style="font-size:11.0pt">Tarihi</span></b></p>
+  </td>
+  <td width="240" style="width:180.0pt;border-top:none;border-left:none;
+  border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 5.4pt 0cm 5.4pt">
+  <p class="MsoNormal" align="center" style="text-align:center;text-indent:1.0cm"><b><span style="font-size:11.0pt">Sayısı</span></b></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="240" style="width:180.0pt;border-top:none;border-left:none;
+  border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 5.4pt 0cm 5.4pt">
+  <p class="MsoNormal" align="center" style="text-align:center;text-indent:1.0cm"><span style="font-size:11.0pt">28/6/2014</span></p>
+  </td>
+  <td width="240" style="width:180.0pt;border-top:none;border-left:none;
+  border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 5.4pt 0cm 5.4pt">
+  <p class="MsoNormal" align="center" style="text-align:center;text-indent:1.0cm"><span style="font-size:11.0pt">29044</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="480" colspan="2" style="width:360.0pt;border-top:none;border-left:
+  none;border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 5.4pt 0cm 5.4pt">
+  <p class="MsoNormal" align="center" style="text-align:center;text-indent:1.0cm"><b><span style="font-size:11.0pt">Yönetmelikte Değişiklik Yapan Yönetmeliklerin
+  Yayımlandığı Resmî Gazetelerin</span></b></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="240" style="width:180.0pt;border-top:none;border-left:none;
+  border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 5.4pt 0cm 5.4pt">
+  <p class="MsoNormal" align="center" style="text-align:center;text-indent:1.0cm"><b><span style="font-size:11.0pt">Tarihi</span></b></p>
+  </td>
+  <td width="240" style="width:180.0pt;border-top:none;border-left:none;
+  border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 5.4pt 0cm 5.4pt">
+  <p class="MsoNormal" align="center" style="text-align:center;text-indent:1.0cm"><b><span style="font-size:11.0pt">Sayısı</span></b></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="56" valign="top" style="width:41.65pt;border:solid windowtext 1.0pt;
+  border-top:none;padding:0cm 5.4pt 0cm 5.4pt">
+  <p class="MsoNormal"><span style="font-size:11.0pt">1.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  &nbsp;</span></p>
+  </td>
+  <td width="240" style="width:180.0pt;border-top:none;border-left:none;
+  border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 5.4pt 0cm 5.4pt">
+  <p class="MsoNormal" align="center" style="text-align:center;text-indent:1.0cm"><span style="font-size:11.0pt">18/9/2018</span></p>
+  </td>
+  <td width="240" style="width:180.0pt;border-top:none;border-left:none;
+  border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 5.4pt 0cm 5.4pt">
+  <p class="MsoNormal" align="center" style="text-align:center;text-indent:1.0cm"><span style="font-size:11.0pt">30539</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="56" valign="top" style="width:41.65pt;border:solid windowtext 1.0pt;
+  border-top:none;padding:0cm 5.4pt 0cm 5.4pt">
+  <p class="MsoNormal"><span style="font-size:11.0pt">2.</span></p>
+  </td>
+  <td width="240" style="width:180.0pt;border-top:none;border-left:none;
+  border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 5.4pt 0cm 5.4pt">
+  <p class="MsoNormal" align="center" style="text-align:center;text-indent:1.0cm"><span style="font-size:11.0pt">27/7/2019</span></p>
+  </td>
+  <td width="240" style="width:180.0pt;border-top:none;border-left:none;
+  border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 5.4pt 0cm 5.4pt">
+  <p class="MsoNormal" align="center" style="text-align:center;text-indent:1.0cm"><span style="font-size:11.0pt">30844</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="56" valign="top" style="width:41.65pt;border:solid windowtext 1.0pt;
+  border-top:none;padding:0cm 5.4pt 0cm 5.4pt">
+  <p class="MsoNormal"><span style="font-size:11.0pt">3.</span></p>
+  </td>
+  <td width="240" style="width:180.0pt;border-top:none;border-left:none;
+  border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 5.4pt 0cm 5.4pt">
+  <p class="MsoNormal" align="center" style="text-align:center;text-indent:1.0cm"><span style="font-size:11.0pt">18/2/2022</span></p>
+  </td>
+  <td width="240" style="width:180.0pt;border-top:none;border-left:none;
+  border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 5.4pt 0cm 5.4pt">
+  <p class="MsoNormal" align="center" style="text-align:center;text-indent:1.0cm"><span style="font-size:11.0pt">31754</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="56" valign="top" style="width:41.65pt;border:solid windowtext 1.0pt;
+  border-top:none;padding:0cm 5.4pt 0cm 5.4pt">
+  <p class="MsoNormal"><span style="font-size:11.0pt">4.</span></p>
+  </td>
+  <td width="240" style="width:180.0pt;border-top:none;border-left:none;
+  border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 5.4pt 0cm 5.4pt">
+  <p class="MsoNormal" align="center" style="text-align:center;text-indent:1.0cm"><span style="font-size:11.0pt">19/12/2023</span></p>
+  </td>
+  <td width="240" style="width:180.0pt;border-top:none;border-left:none;
+  border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 5.4pt 0cm 5.4pt">
+  <p class="MsoNormal" align="center" style="text-align:center;text-indent:1.0cm"><span style="font-size:11.0pt">32404</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="56" valign="top" style="width:41.65pt;border:solid windowtext 1.0pt;
+  border-top:none;padding:0cm 5.4pt 0cm 5.4pt">
+  <p class="MsoNormal"><span style="font-size:11.0pt">5.</span></p>
+  </td>
+  <td width="240" style="width:180.0pt;border-top:none;border-left:none;
+  border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 5.4pt 0cm 5.4pt">
+  <p class="MsoNormal" align="center" style="text-align:center;text-indent:1.0cm"><span style="font-size:11.0pt">11/10/2025</span></p>
+  </td>
+  <td width="240" style="width:180.0pt;border-top:none;border-left:none;
+  border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 5.4pt 0cm 5.4pt">
+  <p class="MsoNormal" align="center" style="text-align:center;text-indent:1.0cm"><span style="font-size:11.0pt">33044</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="56" valign="top" style="width:41.65pt;border:solid windowtext 1.0pt;
+  border-top:none;padding:0cm 5.4pt 0cm 5.4pt">
+  <p class="MsoNormal"><span style="font-size:11.0pt">6.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  &nbsp;</span></p>
+  </td>
+  <td width="240" style="width:180.0pt;border-top:none;border-left:none;
+  border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 5.4pt 0cm 5.4pt">
+  <p class="MsoNormal" align="center" style="text-align:center;text-indent:1.0cm"><span style="font-size:11.0pt">30/1/2026</span></p>
+  </td>
+  <td width="240" style="width:180.0pt;border-top:none;border-left:none;
+  border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0cm 5.4pt 0cm 5.4pt">
+  <p class="MsoNormal" align="center" style="text-align:center;text-indent:1.0cm"><span style="font-size:11.0pt">33153</span></p>
+  </td>
+ </tr>
+</tbody></table>
+
+</div>
+
+<p class="MsoNormal" style="text-align:justify"><i><span style="color:white">&nbsp;</span></i></p>
+
+</div>
+
+
+
+

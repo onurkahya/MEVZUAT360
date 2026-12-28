@@ -1,0 +1,15 @@
+{
+  "method": "official_html_pdf_text_comparison",
+  "verified_date": "2026-12-28",
+  "normalized_chars": 12846,
+  "text_match": true,
+  "article_count": 16,
+  "footnote_count": 4,
+  "temporary_article_count": 0,
+  "annex_count": 0,
+  "change_table": true,
+  "embedded_official_tl_png": true,
+  "source_text_sha256": "83871b85724ee19343f847d61b508a3150191d14834caaf4dd1220a01809f3f3",
+  "pdf_text_sha256": "7b2631de7c2578685c2a0703118b6ad6de223b5c889d4c12b032f12788af0830",
+  "html_sha256": "c84302cbf0889acb1d3060135053c05e7f86997d7a2876fc80e5e92b6f1d455a"
+}
