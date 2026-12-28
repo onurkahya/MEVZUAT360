@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#102f52">
 <meta name="description" content="MEVZUAT360 – Dijital Mevzuat Kütüphanesi">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/pSc3T+2tS6O0GSO6NFSm9qeRIKQYedkEeEgE7w5JPw='; style-src 'sha256-565m2GN4PEmN4cYbVm6eJgkeP6LdYcDM0zAzneUURiE='; connect-src https://vshpqrhwpfyslgxammca.supabase.co; img-src 'self' data: https://*.gov.tr https://gov.tr; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-k85+3prOnJ3mbE8rjVxoTXfYdkV9xvAyFQyYyEylwBw='; style-src 'sha256-565m2GN4PEmN4cYbVm6eJgkeP6LdYcDM0zAzneUURiE='; connect-src https://vshpqrhwpfyslgxammca.supabase.co; img-src 'self' data: https://*.gov.tr https://gov.tr; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
 <title>MEVZUAT360</title>
 <style>
 :root{color-scheme:light;--navy:#102f52;--nav2:#19466f;--blue:#2463a0;--link:#174c80;--bg:#f1f5f9;--paper:#fff;--panel:#eaf1f8;--fg:#13283f;--body:#111827;--muted:#526273;--line:#cdd8e3;--focus:#1974bf;--star:#a87308;--shadow:0 2px 8px #15345310}
@@ -79,6 +79,57 @@ function officialWordUrl(law) {
   const u=new URL(verifiedSource);
   if(!['mevzuat.gov.tr','www.mevzuat.gov.tr'].includes(u.hostname)||u.port)return null;
   return VERIFIED_WORD_LINKS.get(String(law.legislation_number??'')+'|'+u.pathname)||null;
+}
+// Read only the official amendment-history table, never an arbitrary date in the text.
+// Work on the already sanitized, integrity-checked version.
+function publicationDate(value) {
+  const m=String(value??'').trim().match(/^(\d{1,2})[/.](\d{1,2})[/.](\d{4})$/);
+  if(!m)return null;
+  const [,dd,mm,yyyy]=m,d=Number(dd),mo=Number(mm),y=Number(yyyy);
+  if(y<1800||mo<1||mo>12||d<1||d>31)return null;
+  const check=new Date(Date.UTC(y,mo-1,d));
+  if(check.getUTCFullYear()!==y||check.getUTCMonth()!==mo-1||check.getUTCDate()!==d)return null;
+  return [yyyy,mm.padStart(2,'0'),dd.padStart(2,'0')].join('-');
+}
+function amendmentHeading(s) {
+  const t=fold(s).replace(/\s+/g,' ');
+  return /resm[i] gazet/.test(t)&&/degisiklik yapan|degistiren|degisikliklerin|degisiklik yapilmasina/.test(t);
+}
+function latestGazette(root) {
+  const results=[];
+  for(const table of root.querySelectorAll('table')){
+    let inAmendments=amendmentHeading(table.caption?.textContent||'');
+    for(const row of table.rows){
+      const cells=Array.from(row.cells,c=>c.textContent.trim().replace(/\s+/g,' '));
+      const joined=cells.join(' ');
+      if(amendmentHeading(joined)){inAmendments=true;continue;}
+      if(!inAmendments)continue;
+      for(let i=0;i<cells.length-1;i++){
+        const date=publicationDate(cells[i]),issue=cells[i+1];
+        if(date&&/^\d{4,6}$/.test(issue))results.push({date,issue});
+      }
+    }
+  }
+  // Prefer the newest publication date, with issue as a deterministic tie-breaker.
+  return results.sort((a,b)=>b.date.localeCompare(a.date)||Number(b.issue)-Number(a.issue))[0]||null;
+}
+function gazetteLink(law,change) {
+  if(!change)return null;
+  const verifiedSource=safeUrl(law?.source_url);
+  if(verifiedSource){
+    const u=new URL(verifiedSource);
+    if(['mevzuat.gov.tr','www.mevzuat.gov.tr'].includes(u.hostname)&&!u.port&&
+       u.pathname==='/MevzuatMetin/yonetmelik/7.5.19819.htm'&&String(law.legislation_number)==='19819'&&
+       change.date==='2026-01-30'&&change.issue==='33153'){
+      // Exact amendment text, confirmed in the official issue's index.
+      return {url:'https://www.resmigazete.gov.tr/eskiler/2026/01/20260130-2.htm',direct:true};
+    }
+  }
+  // Without an individually verified article URL, only link to the dated official issue index.
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(change.date)||!/^\d{4,6}$/.test(change.issue))return null;
+  const [y,m,d]=change.date.split('-');
+  if(publicationDate(d+'/'+m+'/'+y)!==change.date)return null;
+  return {url:'https://www.resmigazete.gov.tr/fihrist?tarih='+change.date,direct:false};
 }
 function normalizeText(s){return String(s??'').normalize('NFC').replace(/\s+/gu,'');}
 const ALLOWED=new Set('div p b strong i em span sup sub table tbody thead tfoot tr td th a img br u s strike del ins h1 h2 h3 h4 h5 h6 ol ul li dl dt dd blockquote hr pre code caption colgroup col section article figure figcaption small center'.split(' '));
@@ -246,7 +297,30 @@ $('brand').onclick=()=>goHome();$('back').onclick=()=>goHome();
 function goHome(){if(readerReady&&!$('reader').hidden)recordLast();readToken++;readerReady=false;law=null;version=null;setToc(false);clearTimeout(searchTimer);$('reader').hidden=true;$('library').hidden=false;window.scrollTo(0,0);renderList();}
 function dateStr(s){if(!s)return null;const d=new Date(s);return Number.isNaN(+d)?null:d.toLocaleDateString('tr-TR',{timeZone:'Europe/Istanbul'});}
 function sourceLink(label,raw){const url=safeUrl(raw);if(!url)return null;const a=node('a',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;}
-function setSources(l,v){const c=$('sources');c.replaceChildren();for(const [label,value] of [['Resmî kaynak ↗',l.source_url],['Resmî PDF ↗',l.official_pdf_url],['Resmî Word ↗',officialWordUrl(l)]]){const a=sourceLink(label,value);if(a)c.append(a);}if(v){const b=node('button','Sürüm bilgisi');b.type='button';b.setAttribute('aria-expanded',String(metaOpen));b.onclick=()=>{metaOpen=!metaOpen;$('metadata').hidden=!metaOpen;b.setAttribute('aria-expanded',String(metaOpen));};c.append(b);const entries=[['Mevzuat sürümü',String(v.version_number)],['Son başarılı kontrol',dateStr(l.last_successful_check_at)],['Son metin değişikliği',dateStr(l.last_text_change_at)],['Yayım tarihi',dateStr(l.publication_date)],['Yayımlanan sürüm',dateStr(v.published_at)]];$('metadata').replaceChildren(...entries.filter(x=>x[1]).map(([a,b])=>{const d=node('div');d.append(node('strong',a),node('span',b));return d;}));}}
+function setSources(l,v){
+  const c=$('sources');c.replaceChildren();
+  for(const [label,value] of [['Resmî kaynak ↗',l.source_url],['Resmî PDF ↗',l.official_pdf_url],['Resmî Word ↗',officialWordUrl(l)]]){
+    const a=sourceLink(label,value);if(a)c.append(a);
+  }
+  if(!v)return;
+  const b=node('button','Sürüm bilgisi');b.type='button';b.setAttribute('aria-expanded',String(metaOpen));b.setAttribute('aria-controls','metadata');
+  b.onclick=()=>{metaOpen=!metaOpen;$('metadata').hidden=!metaOpen;b.setAttribute('aria-expanded',String(metaOpen));};c.append(b);
+  const change=latestGazette($('law-text')),rg=gazetteLink(l,change);
+  if(change){
+    const label='Son değişiklik: '+dateStr(change.date)+' · RG '+change.issue;
+    const a=rg&&sourceLink(label+' ↗',rg.url);
+    if(a){a.title=rg.direct?'Resmî Gazete’de yayımlanan değişiklik metni':'İlgili tarihli Resmî Gazete fihristi';c.append(a);}
+    else c.append(node('span',label));
+  }
+  const entries=[
+    ['Resmî Gazete’de son değişiklik',change?dateStr(change.date)+' · '+change.issue+' sayılı Resmî Gazete':'Değişiklik tablosundan belirlenemedi'],
+    ['Sistem kayıt sürümü',String(v.version_number)],
+    ['Son başarılı kaynak kontrolü',dateStr(l.last_successful_check_at)],
+    ['İlk yayım tarihi',dateStr(l.publication_date)],
+    ['Sistem kayıt yayım tarihi',dateStr(v.published_at)]
+  ];
+  $('metadata').replaceChildren(...entries.filter(x=>x[1]).map(([a,b])=>{const d=node('div');d.append(node('strong',a),node('span',b));return d;}));
+}
 function applyReadPrefs(){const el=$('law-text');el.style.setProperty('--read-size',prefs.font+'px');el.style.setProperty('--read-spacing',({tight:1.4,normal:1.65,wide:1.95})[prefs.spacing]);el.dataset.width=prefs.width;$('font-reset').textContent=String(prefs.font);$('font-minus').disabled=prefs.font<=10;$('font-plus').disabled=prefs.font>=26;$('read-width').value=prefs.width;$('line-spacing').value=prefs.spacing;}
 function keepPosition(callback){if(!readerReady){callback();return;}const anchor=currentAnchor&&anchors.get(currentAnchor);const before=anchor?.getBoundingClientRect().top;callback();if(anchor&&before!==undefined)window.scrollBy(0,anchor.getBoundingClientRect().top-before);}
 function updateRead(fn){keepPosition(()=>{fn();save();applyReadPrefs();});}
@@ -301,7 +375,7 @@ async function checkHash(v){if(!v.sha256_hex||!globalThis.crypto?.subtle)throw E
 function resetSearch(){clearTimeout(searchTimer);$('text-search').value='';$('hit-count').textContent='';$('match-nav').hidden=true;hitGroups=[];hitIndex=0;clearHighlights($('law-text'));}
 async function openLaw(l,startAnchor){
   const token=++readToken;readerReady=false;law=l;version=null;currentAnchor=null;anchors=new Map();navEntries=[];metaOpen=false;
-  $('library').hidden=true;$('reader').hidden=false;$('read-title').textContent=l.title;$('read-number').textContent=l.legislation_number?'Mevzuat no: '+l.legislation_number:'';$('breadcrumb').textContent=categoryOf(l.category)+' / '+typeOf(l.legislation_type);
+  $('library').hidden=true;$('reader').hidden=false;$('read-title').textContent=l.title;$('breadcrumb').textContent=categoryOf(l.category)+' / '+typeOf(l.legislation_type);
   $('metadata').hidden=true;setSources(l,null);setToc(false);$('toc').replaceChildren();$('toc-button').disabled=true;$('law-text').replaceChildren();resetSearch();applyReadPrefs();updateFavorites();window.scrollTo(0,0);status($('reader-status'),'Mevzuat yükleniyor','Resmî metin alınıyor.');
   try{
     const [vs,rows]=await Promise.all([getRows('legislation_versions',{select:'id,legislation_id,version_number,full_html,source_text,sha256_hex,publication_status,verified_at,published_at',id:'eq.'+l.current_version_id,legislation_id:'eq.'+l.id,publication_status:'eq.published'}),allRows('legislation_articles',{select:'article_number,article_title,article_order,article_kind,article_anchor',version_id:'eq.'+l.current_version_id,legislation_id:'eq.'+l.id,order:'article_order.asc,id.asc'})]);
@@ -347,13 +421,12 @@ renderList();loadList();
     <div id="library-status" class="status" role="status" hidden></div>
     <div id="cards" class="card-grid" data-density="normal"></div>
   </div>
-  <footer class="footer"><div class="container"><span>MEVZUAT360</span><span>v0.2.3 · 29.12.2026</span></div></footer>
+  <footer class="footer"><div class="container"><span>MEVZUAT360</span><span>v0.2.4 · 29.12.2026</span></div></footer>
 </main>
 <main id="reader" class="reader" hidden>
   <div class="container reader-head">
     <span id="breadcrumb" class="muted"></span>
     <div class="reader-title"><h1 id="read-title"></h1><button id="reader-favorite" class="star" type="button" aria-label="Favorilere ekle" aria-pressed="false">☆</button></div>
-    <div id="read-number" class="muted centered"></div>
     <div id="sources" class="sources"></div>
     <div id="metadata" class="metadata" hidden></div>
   </div>
