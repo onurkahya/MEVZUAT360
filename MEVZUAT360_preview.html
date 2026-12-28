@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#102f52">
 <meta name="description" content="MEVZUAT360 – Dijital Mevzuat Kütüphanesi">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ardZ8vQX+Tu+eHYfdFhAU2xNMbM7pL9E/ZTveml8Kqo='; style-src 'sha256-C95bemQYvA3PTwtwp4O3oY7/G8KEIkWLcebkxocGDow='; connect-src https://vshpqrhwpfyslgxammca.supabase.co; img-src 'self' data: https://*.gov.tr https://gov.tr; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7bKnpTkQ6m96BjAKqacmafDig94PJ64iV2tl6Cj4oxw='; style-src 'sha256-i6ty27+H1B8y4XPk6cAl7lItrR7R15uGvyaSnGY5HJI='; connect-src https://vshpqrhwpfyslgxammca.supabase.co; img-src 'self' data: https://*.gov.tr https://gov.tr; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
 <title>MEVZUAT360</title>
 <style>
 :root{color-scheme:light;--navy:#102f52;--nav2:#19466f;--blue:#2463a0;--link:#174c80;--bg:#f1f5f9;--paper:#fff;--panel:#eaf1f8;--fg:#13283f;--body:#111827;--muted:#526273;--line:#cdd8e3;--focus:#1974bf;--star:#a87308;--shadow:0 2px 8px #15345310}
@@ -24,6 +24,8 @@ button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.
 @media(max-width:600px){.container,.top-inner{width:calc(100% - 20px)}.top-inner{padding-block:10px}.brand-icon{font-size:1.6rem}.brand small{font-size:.64rem}.categories{padding:4px 5px;gap:3px}.categories button{flex:1 1 22%;font-size:.69rem;padding:5px 2px;min-height:38px}.library-content{padding-top:12px}.card-grid{gap:6px}.law-card{padding:6px;min-height:115px;aspect-ratio:auto}.card-open{font-size:.79rem}.card-meta,.card-category{font-size:.65rem}.card-grid[data-density=small] .card-open{font-size:.72rem}.doc-icon{width:21px;height:21px}.law-text[data-width=normal]{width:94%}.law-text[data-width=narrow]{width:88%}.read-controls .select-compact{flex:1 1 40%}.read-controls .select-compact select{width:100%}.reader-title h1{font-size:1.1rem}.read-controls button,.read-controls select{min-height:38px}.reader-search .hit-count{font-size:.72rem}.search-options{gap:8px;font-size:.79rem}.resume{font-size:.8rem}}
 @media(max-width:355px){.card-grid[data-density=small]{--cols:3}.brand small{display:none}.top-actions{gap:4px}.top-btn{min-width:34px}.read-controls .font-controls{margin-left:0}.categories button{font-size:.65rem}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+.read-controls .back{padding-inline:8px;background:var(--paper);border:1px solid var(--line);white-space:nowrap}
 
 </style>
 <script type="module">
@@ -230,7 +232,7 @@ $('clear-filters').onclick=clearFilters;
 $('favorites').onclick=()=>{if(!$('reader').hidden)goHome();current.favOnly=!current.favOnly;current.type='Tümü';current.query='';$('library-search').value='';renderList();};
 $('reader-favorite').onclick=()=>law&&toggleFavorite(law.id);
 $('brand').onclick=()=>goHome();$('back').onclick=()=>goHome();
-function goHome(){readToken++;readerReady=false;law=null;version=null;setToc(false);clearTimeout(searchTimer);$('reader').hidden=true;$('library').hidden=false;window.scrollTo(0,0);renderList();}
+function goHome(){if(readerReady&&!$('reader').hidden)recordLast();readToken++;readerReady=false;law=null;version=null;setToc(false);clearTimeout(searchTimer);$('reader').hidden=true;$('library').hidden=false;window.scrollTo(0,0);renderList();}
 function dateStr(s){if(!s)return null;const d=new Date(s);return Number.isNaN(+d)?null:d.toLocaleDateString('tr-TR',{timeZone:'Europe/Istanbul'});}
 function sourceLink(label,raw){const url=safeUrl(raw);if(!url)return null;const a=node('a',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;}
 function setSources(l,v){const c=$('sources');c.replaceChildren();for(const [label,value] of [['Resmî kaynak ↗',l.source_url],['Resmî PDF ↗',l.official_pdf_url]]){const a=sourceLink(label,value);if(a)c.append(a);}if(v){const b=node('button','Sürüm bilgisi');b.type='button';b.setAttribute('aria-expanded',String(metaOpen));b.onclick=()=>{metaOpen=!metaOpen;$('metadata').hidden=!metaOpen;b.setAttribute('aria-expanded',String(metaOpen));};c.append(b);const entries=[['Mevzuat sürümü',String(v.version_number)],['Son başarılı kontrol',dateStr(l.last_successful_check_at)],['Son metin değişikliği',dateStr(l.last_text_change_at)],['Yayım tarihi',dateStr(l.publication_date)],['Yayımlanan sürüm',dateStr(v.published_at)]];$('metadata').replaceChildren(...entries.filter(x=>x[1]).map(([a,b])=>{const d=node('div');d.append(node('strong',a),node('span',b));return d;}));}}
@@ -335,11 +337,11 @@ renderList();loadList();
     <div id="library-status" class="status" role="status" hidden></div>
     <div id="cards" class="card-grid" data-density="normal"></div>
   </div>
-  <footer class="footer"><div class="container"><span>MEVZUAT360</span><span>v0.2 · 28.12.2026</span></div></footer>
+  <footer class="footer"><div class="container"><span>MEVZUAT360</span><span>v0.2.1 · 29.12.2026</span></div></footer>
 </main>
 <main id="reader" class="reader" hidden>
   <div class="container reader-head">
-    <button id="back" class="back" type="button">‹ Ana sayfa</button><span id="breadcrumb" class="muted"></span>
+    <span id="breadcrumb" class="muted"></span>
     <div class="reader-title"><h1 id="read-title"></h1><button id="reader-favorite" class="star" type="button" aria-label="Favorilere ekle" aria-pressed="false">☆</button></div>
     <div id="read-number" class="muted centered"></div>
     <div id="sources" class="sources"></div>
@@ -348,6 +350,7 @@ renderList();loadList();
   <div class="reader-tools" id="reader-tools">
     <div class="container">
       <div class="read-controls">
+        <button id="back" class="back" type="button">‹ Ana sayfa</button>
         <button id="toc-button" class="primary" type="button" aria-expanded="false" aria-controls="toc">☰ <span>Maddeler</span></button>
         <div class="font-controls" aria-label="Yazı boyutu"><button id="font-minus" type="button" aria-label="Yazıyı küçült">A−</button><button id="font-reset" type="button" title="Varsayılan yazı boyutu" aria-label="Yazı boyutunu sıfırla">16</button><button id="font-plus" type="button" aria-label="Yazıyı büyüt">A+</button></div>
         <label class="select-compact"><span class="sr-only">Okuma genişliği</span><select id="read-width"><option value="full">Tam genişlik</option><option value="normal">Normal genişlik</option><option value="narrow">Dar genişlik</option></select></label>
