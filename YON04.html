@@ -1,15 +1,15 @@
 <!doctype html>
 <html lang="tr"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sj/DMYxRYQCLlAM1OgS0W/GNvW0nl0xC6C/n9xQHlu0='; style-src 'sha256-ibqKaProR1XBEmGuXH9/J6OJ0NZwSASJKSM1z1kqrs0='; connect-src https://vshpqrhwpfyslgxammca.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hLpKKNwgtyzc9bfZ7ByhDhCE54ngRA6pEgSz/oT0RqA='; style-src 'sha256-UzJWsgJG1TPd+Qg5bUksBo+GRxr1kaJrDEy/qm1+Dzk='; connect-src https://vshpqrhwpfyslgxammca.supabase.co; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>MEVZUAT360 · Yönetim</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui;background:#f0f5fb;color:#102f52}
 header{background:#102f52;color:white;padding:18px 5%;display:flex;align-items:center;gap:14px}
 header b{letter-spacing:1px}b span{color:#83caff}header button{margin-left:auto}
-main{max-width:1150px;margin:auto;padding:20px}section,aside,form#login{background:white;border:1px solid #ceddec;border-radius:16px;padding:22px;min-width:0}
-#login{max-width:410px;margin:6vh auto}h1{font-size:23px;margin:0 0 12px}h2{font-size:18px}
+main{max-width:1150px;margin:auto;padding:20px}section,aside,form#login,#reset{background:white;border:1px solid #ceddec;border-radius:16px;padding:22px;min-width:0}
+#login,#reset{max-width:410px;margin:6vh auto}h1{font-size:23px;margin:0 0 12px}h2{font-size:18px}
 button,input,select{font:inherit;padding:10px;border:1px solid #b6c9dd;border-radius:9px;background:white;color:inherit;max-width:100%}
 input,select{width:100%;display:block;margin:4px 0 14px}button{cursor:pointer;background:#155bb2;color:white;border:0;font-weight:600;margin:3px 0}
 button:hover{background:#104889;color:white}button:disabled{opacity:.55;cursor:wait}
@@ -25,7 +25,13 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.65 system-ui;padding
 <form id="login"><h1>Yönetici girişi</h1>
 <label>E-posta<input id="email" type="email" autocomplete="username" required></label>
 <label>Şifre<input id="pass" type="password" autocomplete="current-password" required></label>
-<button>Giriş yap</button><hr><details><summary>Şifremi unuttum</summary>Proje sahibinden Supabase Authentication → Users üzerinden hesabınıza kurtarma e-postası göndermesini isteyin. Şifrenizi kimseyle paylaşmayın.</details></form>
+<button>Giriş yap</button><hr><button type="button" class="light" id="forgot">Şifremi unuttum</button>
+<small>Yukarıya yönetici e-postanızı girin. Şifre yenileme bağlantısı bu adrese gönderilir.</small></form>
+<form id="reset" hidden><h1>Yeni şifre belirleyin</h1><p id="account"></p>
+<label>Yeni şifre<input id="newpw" type="password" autocomplete="new-password" minlength="12" required></label>
+<label>Yeni şifre tekrar<input id="again" type="password" autocomplete="new-password" minlength="12" required></label>
+<p>En az 12 karakter kullanın. E-posta hesabınızdan farklı bir şifre seçin.</p>
+<button>Şifreyi güncelle</button> <button class="light" id="cancel" type="button">Vazgeç</button></form>
 <div id="desk" hidden><aside><h1>Mevzuatlar</h1><button id="add">＋ Yeni mevzuat</button> <button id="reload">Yenile</button><hr><div id="list"></div></aside>
 <section><h1 id="heading">Kayıt bilgileri</h1>
 <form id="edit">
@@ -53,15 +59,24 @@ function clearSession(){
  $('login').reset();$('edit').reset();$('desk').hidden=$('out').hidden=true;$('login').hidden=false;
  for(const id of ['list','links','info','log','archive','body','diff','heading'])$(id).replaceChildren();
 }
-async function api(path,data,auth=token){
+async function api(path,data,auth=token,method=data?'POST':'GET'){
  const generation=epoch;
- const r=await fetch(base+path,{method:data?'POST':'GET',headers:{apikey:key,'Content-Type':'application/json',...(auth?{Authorization:'Bearer '+auth}:{})},body:data?JSON.stringify(data):undefined,credentials:'omit',redirect:'error',cache:'no-store',signal:AbortSignal.timeout(18000)});
+ const r=await fetch(base+path,{method,headers:{apikey:key,'Content-Type':'application/json',...(auth?{Authorization:'Bearer '+auth}:{})},body:data?JSON.stringify(data):undefined,credentials:'omit',redirect:'error',cache:'no-store',signal:AbortSignal.timeout(18000)});
  const result=await r.text();
  if(epoch!==generation)throw Error('Oturum kapandı.');
  if(!r.ok){
+ if(path.startsWith('/auth/')){
+ let code;try{const body=JSON.parse(result);code=body.error_code||body.code}catch{}
+ if(r.status===429)throw Error('Çok sık deneme yapıldı. Bir süre bekleyin.');
+ if(code==='invalid_credentials'||(path.includes('/token?')&&r.status===400&&!code))throw Error('E-posta ve şifre eşleşmedi. Şifremi unuttum düğmesini kullanabilirsiniz.');
+ if(code==='email_not_confirmed')throw Error('Önce e-posta adresinizi doğrulayın.');
+ if(code==='weak_password'||code==='same_password')throw Error('Daha güçlü ve öncekinden farklı bir şifre seçin.');
+ if(path==='/auth/v1/user'&&[401,403].includes(r.status))throw Error('Bağlantı geçersiz veya süresi dolmuş. Yeni bağlantı isteyin.');
+ throw Error('Kimlik doğrulama işlemi tamamlanamadı (HTTP '+r.status+').')
+ }
  if(r.status===422)throw Error('Kaynak alınamadı veya eksik. Mevcut metin korundu.');
  if(r.status===409)throw Error('Kayıt çakışması. Yenile ile son durumu kontrol edin.');
- if(path.startsWith('/auth/v1/token'))throw Error(r.status===429?'Biraz bekleyip yeniden deneyin.':'Giriş yapılamadı. E-posta ve şifrenizi kontrol edin.');
+
  if([401,403].includes(r.status)){clearSession();throw Error('Oturum veya yetki geçersiz. Yeniden giriş yapın.')}
  throw Error('İşlem doğrulanamadı ('+r.status+'). Kaydı yenileyip tekrar kontrol edin.')}
  return result?JSON.parse(result):null;
@@ -78,7 +93,58 @@ async function exit(){
  if(old)try{await api('/auth/v1/logout?scope=local',{},old)}catch{if(!token)note('Yerel oturum kapandı. Sunucuda çıkış doğrulanamadı.')}
 }
 $('out').onclick=exit;
-window.addEventListener('pagehide',clearSession);
+let recovery='',resetTimer;
+function forgetRecovery(){
+ clearTimeout(resetTimer);recovery='';$('reset').reset();$('reset').hidden=true;$('account').textContent='';$('login').hidden=false
+}
+window.addEventListener('pagehide',()=>{clearSession();forgetRecovery()});
+$('forgot').onclick=()=>{
+ const field=$('email');$('pass').value='';
+ if(!field.reportValidity())return;
+ const email=field.value.trim();
+ task(async()=>{
+ await api('/auth/v1/recover?redirect_to='+encodeURIComponent('https://onurkahya.github.io/MEVZUAT360/YON04.html'),{email},'');
+ note('Adres kayıtlıysa şifre yenileme bağlantısı gönderildi. Gelen kutunuzu ve gereksiz e-postaları kontrol edin.')
+ })
+};
+$('cancel').onclick=()=>{forgetRecovery();note('')};
+$('reset').onsubmit=e=>{
+ e.preventDefault();
+ if(!recovery||busy)return;
+ const password=$('newpw').value;
+ if(password!==$('again').value){note('İki şifre eşleşmedi.');return}
+ if(password.length<12||new TextEncoder().encode(password).length>72){note('En az 12 karakter ve en fazla 72 bayt kullanın.');return}
+ const access=recovery;
+ $('reset').reset();
+ task(async()=>{
+ $('reset').inert=true;
+ try{
+ const updated=await api('/auth/v1/user',{password},access,'PUT');
+ forgetRecovery();
+ $('email').value=updated.email||'';
+ try{await api('/auth/v1/logout?scope=local',{},access)}catch{note('Şifreniz değişti. Kurtarma oturumunun kapandığı doğrulanamadı.');return}
+ note('Şifreniz değişti. Yeni şifrenizle giriş yapın.')
+ }finally{$('reset').inert=false}
+ })
+};
+function startRecovery(){
+ const fragment=new URLSearchParams(location.hash.slice(1));
+ const query=new URLSearchParams(location.search);
+ if(!location.hash&&!location.search)return;
+ history.replaceState(null,'',location.pathname);
+ if(fragment.has('error')||query.has('error')||query.has('code')){note('Bağlantı kullanılamadı. Yeni bir şifre yenileme bağlantısı isteyin.');return}
+ if(fragment.get('type')!=='recovery'||!fragment.get('access_token'))return;
+ const access=fragment.get('access_token');
+ task(async()=>{
+ const user=await api('/auth/v1/user',null,access);
+ if(!user?.email)throw Error('Hesap doğrulanamadı.');
+ recovery=access;
+ $('account').textContent=user.email;
+ $('login').hidden=true;$('reset').hidden=false;
+ resetTimer=setTimeout(()=>{forgetRecovery();note('Süre doldu. Yeni bağlantı isteyin.')},600000);
+ })
+}
+if(typeof location!=='undefined')startRecovery();
 $('login').onsubmit=e=>{e.preventDefault();task(async()=>{
  const password=$('pass').value;$('pass').value='';
  const s=await api('/auth/v1/token?grant_type=password',{email:$('email').value.trim(),password});
