@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="tr"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sj/DMYxRYQCLlAM1OgS0W/GNvW0nl0xC6C/n9xQHlu0='; style-src 'sha256-ibqKaProR1XBEmGuXH9/J6OJ0NZwSASJKSM1z1kqrs0='; connect-src https://vshpqrhwpfyslgxammca.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>MEVZUAT360 · Yönetim</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui;background:#f0f5fb;color:#102f52}
+header{background:#102f52;color:white;padding:18px 5%;display:flex;align-items:center;gap:14px}
+header b{letter-spacing:1px}b span{color:#83caff}header button{margin-left:auto}
+main{max-width:1150px;margin:auto;padding:20px}section,aside,form#login{background:white;border:1px solid #ceddec;border-radius:16px;padding:22px;min-width:0}
+#login{max-width:410px;margin:6vh auto}h1{font-size:23px;margin:0 0 12px}h2{font-size:18px}
+button,input,select{font:inherit;padding:10px;border:1px solid #b6c9dd;border-radius:9px;background:white;color:inherit;max-width:100%}
+input,select{width:100%;display:block;margin:4px 0 14px}button{cursor:pointer;background:#155bb2;color:white;border:0;font-weight:600;margin:3px 0}
+button:hover{background:#104889;color:white}button:disabled{opacity:.55;cursor:wait}
+label,small,summary{font-size:14px}summary{cursor:pointer}#desk{display:grid;grid-template-columns:30% 1fr;gap:18px}
+#list button,.light{display:block;text-align:left;color:#164574;background:#edf4fc;width:100%;overflow-wrap:anywhere}
+#list [aria-pressed=true]{background:#155bb2;color:white}.pair{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.65 system-ui;padding:12px;background:#f1f6fc;max-height:55vh;overflow:auto}
+[hidden]{display:none!important}#msg{color:#8b3214;overflow-wrap:anywhere}a{color:#145cae}hr{border:0;border-top:1px solid #d6e2ef;margin:20px 0}
+@media(max-width:730px){#desk,.pair{grid-template-columns:100%}main{padding:12px}header{font-size:14px}section,aside{padding:15px}#list{max-height:190px;overflow:auto}}
+</style>
+<header><b>MEVZUAT<span>360</span></b> Yönetim <button id="out" hidden>Çıkış</button></header>
+<main><p id="msg" role="status"></p>
+<form id="login"><h1>Yönetici girişi</h1>
+<label>E-posta<input id="email" type="email" autocomplete="username" required></label>
+<label>Şifre<input id="pass" type="password" autocomplete="current-password" required></label>
+<button>Giriş yap</button><hr><details><summary>Şifremi unuttum</summary>Proje sahibinden Supabase Authentication → Users üzerinden hesabınıza kurtarma e-postası göndermesini isteyin. Şifrenizi kimseyle paylaşmayın.</details></form>
+<div id="desk" hidden><aside><h1>Mevzuatlar</h1><button id="add">＋ Yeni mevzuat</button> <button id="reload">Yenile</button><hr><div id="list"></div></aside>
+<section><h1 id="heading">Kayıt bilgileri</h1>
+<form id="edit">
+<label>Başlık<input name="title" required maxlength="400"></label>
+<div class="pair"><label>Mevzuat numarası<input name="legislation_number" required pattern="[0-9]+"></label>
+<label>Tür<input name="legislation_type" required list="types"></label>
+<datalist id="types"><option>Kanun</option><option>Yönetmelik</option><option>Tebliğ</option></datalist>
+<label>Kategori<select name="category"><option>Tüketicinin Korunması</option><option>İç Ticaret</option><option>Kooperatif</option><option>Esnaf</option></select></label>
+<label>Durum<select name="is_active"><option value="false">Pasif</option><option value="true">Aktif</option></select></label></div>
+<label>Resmî kaynak<input type="url" name="source_url" required placeholder="https://www.mevzuat.gov.tr/MevzuatMetin/…"></label>
+<label>Resmî PDF<input type="url" name="official_pdf_url"></label>
+<div id="links"></div><p><button>Bilgileri kaydet</button></p>
+<small>Bu işlem resmî metni değiştirmez. İlk yayın yapılana kadar kayıt pasif kalır.</small></form>
+<div id="history" hidden><hr><h2>Sürüm ve kontrol</h2><p id="info"></p>
+<button id="check">Güncelle</button> <small>Resmî kaynağı kontrol et ve karşılaştır</small>
+<div id="diff"></div><h2>Sürüm arşivi</h2><div id="archive"></div><pre id="body" hidden></pre>
+<h2>İşlem geçmişi</h2><div id="log"></div></div></section></div></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),base='https://vshpqrhwpfyslgxammca.supabase.co',key='sb_publishable_Oc55BY4K0TYN95IElyM-8g_gaYu1k6j';
+let token='',timer,epoch=0,current=null,busy=false;
+function note(s){$('msg').textContent=s;if(s)$('msg').scrollIntoView({block:'nearest'})}
+function clearSession(){
+ epoch++;clearTimeout(timer);token='';current=null;
+ $('login').reset();$('edit').reset();$('desk').hidden=$('out').hidden=true;$('login').hidden=false;
+ for(const id of ['list','links','info','log','archive','body','diff','heading'])$(id).replaceChildren();
+}
+async function api(path,data,auth=token){
+ const generation=epoch;
+ const r=await fetch(base+path,{method:data?'POST':'GET',headers:{apikey:key,'Content-Type':'application/json',...(auth?{Authorization:'Bearer '+auth}:{})},body:data?JSON.stringify(data):undefined,credentials:'omit',redirect:'error',cache:'no-store',signal:AbortSignal.timeout(18000)});
+ const result=await r.text();
+ if(epoch!==generation)throw Error('Oturum kapandı.');
+ if(!r.ok){
+ if(r.status===422)throw Error('Kaynak alınamadı veya eksik. Mevcut metin korundu.');
+ if(r.status===409)throw Error('Kayıt çakışması. Yenile ile son durumu kontrol edin.');
+ if(path.startsWith('/auth/v1/token'))throw Error(r.status===429?'Biraz bekleyip yeniden deneyin.':'Giriş yapılamadı. E-posta ve şifrenizi kontrol edin.');
+ if([401,403].includes(r.status)){clearSession();throw Error('Oturum veya yetki geçersiz. Yeniden giriş yapın.')}
+ throw Error('İşlem doğrulanamadı ('+r.status+'). Kaydı yenileyip tekrar kontrol edin.')}
+ return result?JSON.parse(result):null;
+}
+const read=q=>api('/rest/v1/'+q),rpc=(name,args)=>api('/rest/v1/rpc/'+name,args);
+async function task(fn){
+ if(busy)return;busy=true;note('İşlem sürüyor…');$('desk').inert=true;$('login').inert=true;
+ try{await fn();if($('msg').textContent==='İşlem sürüyor…')note('')}
+ catch(e){note(e instanceof TypeError||e.name==='TimeoutError'?'Bağlantı kesildi. Yenile ile sonucu kontrol edin.':e.message)}
+ finally{busy=false;$('desk').inert=false;$('login').inert=false}
+}
+async function exit(){
+ const old=token;clearSession();note('Oturum bu cihazda kapatıldı.');
+ if(old)try{await api('/auth/v1/logout?scope=local',{},old)}catch{if(!token)note('Yerel oturum kapandı. Sunucuda çıkış doğrulanamadı.')}
+}
+$('out').onclick=exit;
+window.addEventListener('pagehide',clearSession);
+$('login').onsubmit=e=>{e.preventDefault();task(async()=>{
+ const password=$('pass').value;$('pass').value='';
+ const s=await api('/auth/v1/token?grant_type=password',{email:$('email').value.trim(),password});
+ if(!s.access_token||!(s.expires_in>10))throw Error('Geçersiz oturum.');
+ token=s.access_token;timer=setTimeout(exit,Math.min(1800,s.expires_in-5)*1000);
+ try{await authorize();await load()}catch(err){await exit();throw err}
+ $('login').hidden=true;$('desk').hidden=$('out').hidden=false
+})};
+async function authorize(){if(await rpc('is_mevzuat_admin',{})!==true){await exit();throw Error('Bu hesabın yönetici yetkisi yok.')}}
+function put(parent,tag,text,click){
+ const el=document.createElement(tag);el.textContent=text;if(click){el.type='button';el.onclick=()=>task(click)}parent.append(el);return el
+}
+const date=x=>x?new Date(x).toLocaleString('tr-TR'):'—';
+function official(url){return /^https:\/\/(www\.)?mevzuat\.gov\.tr\/[A-Za-z0-9_./?=&%-]+$/.test(url)}
+async function load(id){
+ const rows=await read('legislation?select=*&order=title.asc');$('list').replaceChildren();
+ for(const l of rows){const b=put($('list'),'button',(l.is_active?'● ':'○ ')+l.title,()=>select(l));b.dataset.id=l.id}
+ await select(rows.find(x=>x.id===id)||rows[0])
+}
+async function select(l){
+ current=l||null;$('edit').reset();$('history').hidden=$('body').hidden=true;
+ for(const id of ['diff','archive','body','log','links','info'])$(id).replaceChildren();
+ for(const b of $('list').children)b.setAttribute('aria-pressed',String(b.dataset.id===l?.id));
+ $('heading').textContent=l?'Kayıt bilgileri':'Yeni mevzuat';
+ const f=$('edit').elements;f.legislation_number.readOnly=f.source_url.readOnly=!!l?.current_version_id;f.is_active.options[1].disabled=!l?.current_version_id;
+ if(!l)return;
+ for(const el of f)if(el.name)el.value=l[el.name]??'';
+ if(l.legislation_number==='19819'&&l.source_url==='https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.19819.htm'){
+ const a=put($('links'),'a','Doğrulanmış Word ↗');a.href=l.source_url.replace(/htm$/,'doc');a.rel='noopener';a.target='_blank'}
+ const [vs,hs]=await Promise.all([read('legislation_versions?select=id,version_number,publication_status,imported_at&legislation_id=eq.'+l.id+'&order=version_number.desc'),read('legislation_update_history?select=checked_at,update_method,change_status,approval_status&legislation_id=eq.'+l.id+'&order=checked_at.desc')]);
+ $('history').hidden=false;
+ $('info').textContent='Sürüm '+(vs.find(x=>x.id===l.current_version_id)?.version_number??'—')+' · Son kontrol '+date(l.last_successful_check_at)+' · Metin değişikliği '+date(l.last_text_change_at);
+ for(const v of vs)put($('archive'),'button','v'+v.version_number+' · '+v.publication_status+' · '+date(v.imported_at),async()=>{const item=await version(v.id);$('body').textContent=item.source_text;$('body').hidden=false}).className='light';
+ for(const h of hs)put($('log'),'p',[date(h.checked_at),h.update_method,h.change_status,h.approval_status].join(' · '))
+}
+$('add').onclick=()=>task(()=>select());$('reload').onclick=()=>task(async()=>{await authorize();await load(current?.id)});
+$('edit').onsubmit=e=>{e.preventDefault();task(async()=>{
+ const fields=Object.fromEntries(new FormData(e.target));
+ if(!official(fields.source_url)||fields.official_pdf_url&&!official(fields.official_pdf_url))throw Error('Resmî mevzuat.gov.tr bağlantısı gerekli.');
+ await authorize();
+ const id=await rpc('yon_save',{p_id:current?.id??null,p_stamp:current?.updated_at??null,p_fields:fields});
+ await load(id);note('Kayıt bilgileri kaydedildi.')
+})};
+async function version(id){
+ if(!id)return {source_text:''};
+ const generation=epoch;const [v]=await read('legislation_versions?select=source_text,full_html,sha256_hex&id=eq.'+id);
+ if(!v||!v.source_text)throw Error('Sürüm eksik.');
+ const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v.full_html))),n=>n.toString(16).padStart(2,'0')).join('');
+ if(generation!==epoch)throw Error('Oturum kapandı.');if(hash!==v.sha256_hex)throw Error('SHA-256 uyuşmadı.');
+ return v
+}
+$('check').onclick=()=>task(async()=>{
+ const l=current,d=$('diff');d.replaceChildren();await authorize();
+ const result=await api('/functions/v1/yon-check',{id:l.id});
+ if(result.unchanged){await load(l.id);note('Değişiklik yok. Mevcut sürüm korundu.');return}
+ const old=await version(l.current_version_id),next=await version(result.id);
+ if(current!==l||!token)return;
+ put(d,'h2','Değişiklikler · '+result.gazette);
+ const parts=t=>{
+  const map=new Map(),re=/(?:GEÇİCİ |EK )?MADDE\s+\d+(?:\/[A-ZÇĞİÖŞÜ])?(?=\s*[-–—])|Yönetmeliğin Yayımlandığı|EK-\d+/gu;
+  const hits=[...t.matchAll(re)];
+  if(t)map.set('Başlangıç',t.slice(0,hits[0]?.index??t.length));
+  hits.forEach((m,i)=>{let k=m[0],n=1;while(map.has(k))k=m[0]+' ('+(++n)+')';map.set(k,t.slice(m.index,hits[i+1]?.index??t.length))});
+  return map
+ };
+ const a=parts(old.source_text),b=parts(next.source_text);
+ for(const k of new Set([...a.keys(),...b.keys()]))if(a.get(k)!==b.get(k)){
+ put(d,'strong',k+' · '+(!a.has(k)?'Eklendi':!b.has(k)?'Kaldırıldı':'Değişti'));
+ put(d,'pre','Önceki\n'+(a.get(k)||'—')+'\n\nYeni\n'+(b.get(k)||'—'))}
+ for(const [name,v] of [['Eski tam metin',old],['Yeni tam metin',next]]){const t=put(d,'details','');put(t,'summary',name);put(t,'pre',v.source_text)}
+ put(d,'button','İnceledim, yayımla',async()=>{
+ if(!confirm(l.title+' için yeni sürümü yayımlamayı onaylıyor musunuz?'))return;
+ await authorize();await rpc('yon_publish',{p_id:l.id,p_candidate:result.id,p_base:l.current_version_id,p_hash:next.sha256_hex});
+ await load(l.id);if(current?.current_version_id!==result.id)throw Error('Yayın doğrulanamadı.');await version(current.current_version_id);note('Yayın tamamlandı ve bütünlük doğrulandı.')
+ })
+});
+</script></html>
