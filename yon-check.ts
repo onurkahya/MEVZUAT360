@@ -22,6 +22,13 @@ async function source(url:string){
 }
 export function parse(raw:string,title:string,num:string){
  const {document}=parseHTML(raw),body=document.body;
+ if(num==='19819'){
+  const images=Array.from(body.querySelectorAll('img'));
+  requireValid(images.length===1);
+  const img=images[0];
+  requireValid(img.getAttribute('src')==='7.5.19819_dosyalar/image001.png'&&img.getAttribute('width')==='9'&&img.getAttribute('height')==='12'&&/Türk Lirası/.test(norm(img.closest('p')?.textContent||'')));
+  img.replaceWith(document.createTextNode('₺'));
+ }
  requireValid(body&&!body.querySelector('script,iframe,object,embed,form,svg,img,style,link,math,template,video,audio'));
  const allowed=new Set('div p b strong i em span sup sub table tbody thead tfoot tr td th a br u s strike del ins h1 h2 h3 h4 h5 h6 ol ul li dl dt dd blockquote hr pre code caption colgroup col section article small center'.split(' '));
  for(const node of Array.from(body.querySelectorAll('*'))){
@@ -53,16 +60,17 @@ export function parse(raw:string,title:string,num:string){
  const gazette=dates.sort().at(-1)!;
  const starts=new Map<(typeof tables)[number],{number:string,kind:string}>();
  const numbers:string[]=[];
- let foot=false;
+ let foot=false,separator=false;
  for(const p of Array.from(body.querySelectorAll('p,h1,h2,h3,h4'))){
   const s=norm(p.textContent||'');
+  if(numbers.length&&/^_{5,}$/.test(s))separator=true;
   const match=/^((?:GEÇİCİ |EK )?MADDE)\s*(\d+(?:\/[A-ZÇĞİÖŞÜ])?)\s*[-–—]/u.exec(s);
   if(match){
    const kind=match[1]==='GEÇİCİ MADDE'?'temporary_article':'article';
    if(match[1]==='MADDE')numbers.push(match[2]);
    starts.set(p,{number:match[1]+' '+match[2],kind});
   }else if(/^EK[- ]\d+/.test(s))starts.set(p,{number:s.slice(0,30),kind:'annex'});
-  else if(numbers.length&&/^(?:\(1\)|1[.)])\s*\d{1,2}[./]/.test(s)&&!foot&&!p.closest('table')){starts.set(p,{number:'Dipnotlar',kind:'footnote'});foot=true}
+  else if(numbers.length&&separator&&/^\(1\)\s+/.test(s)&&!foot&&!p.closest('table')){starts.set(p,{number:'Dipnotlar',kind:'footnote'});foot=true}
  }
  requireValid(numbers[0]==='1'&&new Set(numbers).size===numbers.length);
  if(num==='19819')requireValid(Array.from({length:16},(_,i)=>String(i+1)).every(n=>numbers.includes(n))&&foot&&dates.includes('2026-01-30 / 33153')&&text.length>13000);
@@ -93,19 +101,37 @@ Deno.serve(async req=>{
  const {data:l}=await user.from('legislation').select('id,title,legislation_number,current_version_id,source_url').eq('id',id).single();
  if(!l)return reply({},404);
  const server=createClient(base,Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,{auth:{persistSession:false,autoRefreshToken:false}});
+ let step="Adres";
  try{
   requireValid(/^https:\/\/(www\.)?mevzuat\.gov\.tr\/MevzuatMetin\/(?:[A-Za-z0-9_-]+\/)*\d+\.\d+\.\d+\.htm$/.test(l.source_url)&&l.source_url.split('.').at(-2)===l.legislation_number);
-  const v=parse(await source(l.source_url),l.title,l.legislation_number);
+  step='İndirme';
+  const raw=await source(l.source_url);
+  step='Belge';
+  const v=parse(raw,l.title,l.legislation_number);
+  if(l.legislation_number==='19819'){
+   step='Simge';
+   const png=await fetch('https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.19819_dosyalar/image001.png',{redirect:'error',signal:AbortSignal.timeout(5000),credentials:'omit'});
+   requireValid(png.ok&&Number(png.headers.get('content-length'))<=16384);
+   const bytes=await png.arrayBuffer();
+   requireValid(bytes.byteLength<=16384&&Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),n=>n.toString(16).padStart(2,'0')).join('')==='4f273d344addc3afd33e2410b63551e114f239ece683ab9e4e288d5244144640');
+  }
+  step='Karşılaştırma';
   if(l.current_version_id){
    const {data:old}=await user.from('legislation_versions').select('source_text,full_html,sha256_hex').eq('id',l.current_version_id).single();
    requireValid(old?.source_text&&await digest(old.full_html)===old.sha256_hex);
-   if(norm(old.source_text)===norm(v.text)){v.html=old.full_html;v.text=old.source_text}
+   const compact=(s:string)=>s.normalize('NFC').replace(/\s+/gu,'');
+   let previous=compact(old.source_text);
+   if(l.legislation_number==='19819'&&old.full_html.includes('data:image/png;base64,')&&previous.includes('‘TL’veya‘’simgesi'))previous=previous.replace('‘TL’veya‘’simgesi','‘TL’veya‘₺’simgesi');
+   if(norm(old.source_text)===norm(v.text)||(l.legislation_number==='19819'&&previous.length===12847&&previous===compact(v.text)&&old.full_html.includes('data:image/png;base64,')))v.text=old.source_text;
   }
+  step='Kayıt';
   const {data,error}=await server.rpc('yon_stage',{p_id:id,p_base:l.current_version_id,p_actor:actor.id,p_url:l.source_url,p_html:v.html,p_text:v.text,p_parts:v.parts,p_rg:v.gazette,p_sha:await digest(v.html)});
   if(error)throw Error('Stage');
   return reply(data)
  }catch{
-  await server.from('legislation_update_history').insert({legislation_id:l.id,old_version_id:l.current_version_id,change_status:'failed',initiated_by:actor.id,initiation_source:'admin',update_method:'Kaynak kontrolü',approval_status:'rejected',error_details:'Kaynak alınamadı veya doğrulanamadı.'});
+  console.warn('yon-check failed:',step);
+  const {error}=await server.rpc('yon_check_failure',{p_id:l.id,p_actor:actor.id,p_base:l.current_version_id,p_step:step});
+  if(error)console.warn('yon-check audit unavailable');
   return reply({error:'Kaynak doğrulanamadı'},422)
  }
 });
