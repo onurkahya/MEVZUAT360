@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#102f52">
 <meta name="description" content="MEVZUAT360 – Dijital Mevzuat Kütüphanesi">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-X+j4mHiBp6pndbwfcq4YbKYKZirx/HMDhXGuVQaCxkA='; style-src 'sha256-stL6fhq7PoCu+LRyvEzIdbhKN0zAbKbGmkq364VGin8='; connect-src https://vshpqrhwpfyslgxammca.supabase.co; img-src 'self' data: https://*.gov.tr https://gov.tr; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lNF0sroHVia3HngO1obx9GGg+TsR1Jdwlp4xYJ56ZM8='; style-src 'sha256-CFsuHmmkmdx5Yti2xXxe7wlPRbIw1ukrAitrVRmETVI='; connect-src https://vshpqrhwpfyslgxammca.supabase.co; img-src 'self' data: https://*.gov.tr https://gov.tr; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
 <title>MEVZUAT360</title>
 <link rel="preconnect" href="https://vshpqrhwpfyslgxammca.supabase.co" crossorigin>
 <style>
@@ -28,7 +28,7 @@ button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.
 
 .read-controls .back{padding-inline:8px;background:var(--paper);border:1px solid var(--line);white-space:nowrap}
 
-/* Alignment comparison: only paragraph layout changes; headings and official tables are preserved. */
+/* Approved default alignment: only paragraph layout changes; headings and official tables are preserved. */
 .law-text[data-alignment="justify"] p:where(:not(.section-heading):not(.article-heading)){text-align:justify;text-align-last:start;-webkit-hyphens:auto;hyphens:auto}.law-text[data-alignment="justify"] table p{ text-align:start;text-align-last:auto;-webkit-hyphens:none;hyphens:none}
 
 </style>
@@ -225,7 +225,7 @@ function highlightMatches(root,query){
 }
 
 const $=id=>document.getElementById(id);
-const previewAlignment=new URLSearchParams(location.search).get('hizalama')==='iki'?'justify':'start';
+const previewAlignment='justify';
 const node=(tag,text,cls)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el;};
 const settingsKey='mevzuat360:preferences:v1';
 const defaults={theme:'light',density:'normal',font:16,width:'full',spacing:'normal',favorites:[],last:null};
@@ -423,7 +423,7 @@ renderList();loadList();
     <div id="library-status" class="status" role="status" hidden></div>
     <div id="cards" class="card-grid" data-density="normal"></div>
   </div>
-  <footer class="footer"><div class="container"><span>MEVZUAT360</span><span>v0.2.7 · 29.12.2026</span></div></footer>
+  <footer class="footer"><div class="container"><span>MEVZUAT360</span><span>v0.2.8 · 29.12.2026</span></div></footer>
 </main>
 <main id="reader" class="reader" hidden>
   <div class="container reader-head">
