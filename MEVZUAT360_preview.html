@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#102f52">
 <meta name="description" content="MEVZUAT360 – Dijital Mevzuat Kütüphanesi">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-R+GAgT37xOZQknlGIYqfggCWAT8l2vFAF9crMyi4qA0='; style-src 'sha256-DEldWcR+YGTkeLG09T5TW45eBtR4cEt6yy9qDh6eOYY='; connect-src https://vshpqrhwpfyslgxammca.supabase.co; img-src 'self' data: https://*.gov.tr https://gov.tr; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mLOmcVnN/w6u+ULwnVQS0rFxhVJP0AilynfiSBbyO0s='; style-src 'sha256-cTyo9zrLBILCWE0HGU/kBxSA0DcuP57XbjMW0ysd1QE='; connect-src https://vshpqrhwpfyslgxammca.supabase.co; img-src 'self' data: https://*.gov.tr https://gov.tr; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
 <title>MEVZUAT360</title>
 <link rel="preconnect" href="https://vshpqrhwpfyslgxammca.supabase.co" crossorigin>
 <style>
@@ -31,6 +31,11 @@ button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.
 /* Approved default alignment: only paragraph layout changes; headings and official tables are preserved. */
 .law-text[data-alignment="justify"] p:where(:not(.section-heading):not(.article-heading)){text-align:justify;text-align-last:start;-webkit-hyphens:auto;hyphens:auto}.law-text[data-alignment="justify"] table p{ text-align:start;text-align-last:auto;-webkit-hyphens:none;hyphens:none}
 
+/* TOP-002: kullanıcı tanımlı kart/liste düzeni. */
+.law-card[data-layout=list]{grid-column:1/-1;aspect-ratio:auto;min-height:58px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:8px 12px}
+.law-card[data-layout=list] .card-top{grid-row:1/3;gap:6px}.law-card[data-layout=list] .card-open{grid-column:2;padding:0;min-height:26px}.law-card[data-layout=list] .card-meta{grid-column:2}.law-card[data-layout=list] .card-category{grid-column:3;grid-row:1}.law-card[data-layout=list] .card-review{grid-column:3;grid-row:2;margin:0}
+@media(max-width:600px){.law-card[data-layout=list]{grid-template-columns:auto minmax(0,1fr);padding:7px 8px;gap:2px 7px}.law-card[data-layout=list] .card-top{grid-row:1/4}.law-card[data-layout=list] .card-category,.law-card[data-layout=list] .card-review{grid-column:2;grid-row:auto}.law-card[data-layout=list] .star{min-width:24px}}
+.annex-links{margin:0 0 24px;padding:14px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}.annex-links a{font-weight:650}
 /* TOP-002: kontrolü tamamlanmamış kayıtların açık/koyu temada görünür ayrımı. */
 :root{--review-bg:#fff3d5;--review-border:#c88b21;--review-text:#7b4b00}
 :root[data-theme=dark]{--review-bg:#382b16;--review-border:#e0ac4f;--review-text:#ffdc94}
@@ -72,8 +77,13 @@ function filterLaws(laws,{cat,type,query,scope,favOnly,favorites,sort}) {
   return laws.filter(l=>(!favOnly || favorites.includes(l.id)) &&
     (favOnly || (q && scope==='all') || categoryOf(l.category)===cat) &&
     (type==='Tümü' || fold(typeOf(l.legislation_type))===fold(type)) &&
-    (!q || fold(l.title+' '+(l.legislation_number??'')).includes(q)))
-    .sort((a,b)=>sort==='az'?a.title.localeCompare(b.title,'tr'):sort==='za'?b.title.localeCompare(a.title,'tr'):0);
+    (!q || fold(displayTitle(l)+' '+cardTitle(l)+' '+(l.legislation_number??'')+(pendingReview(l)?' Kontrol bekliyor':'')).includes(q)))
+    .sort((a,b)=>{
+      const pa=a.home_priority??Infinity,pb=b.home_priority??Infinity;
+      if(pa!==pb)return pa<pb?-1:1;
+      if(pa===Infinity&&a.home_layout!==b.home_layout)return a.home_layout==='list'?1:b.home_layout==='list'?-1:0;
+      return sort==='az'?cardTitle(a).localeCompare(cardTitle(b),'tr'):sort==='za'?cardTitle(b).localeCompare(cardTitle(a),'tr'):0;
+    });
 }
 const validId=id=>typeof id==='string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id);
 const validAnchor=s=>typeof s==='string' && /^[a-zA-Z][a-zA-Z0-9_-]*$/.test(s);
@@ -252,7 +262,7 @@ document.addEventListener('click',e=>{if(!$('theme-menu').hidden&&!e.target.clos
 function errorMessage(e){return !navigator.onLine?'İnternet bağlantısını kontrol edin.':e?.message==='INTEGRITY'?'Metin bütünlüğü doğrulanamadı. Resmî kaynağı kullanın.':'Mevcut veri veya bağlantı erişilemedi. Lütfen tekrar deneyin.';}
 function status(el,title,detail,retry){el.replaceChildren(node('strong',title),node('div',detail));if(retry){const b=node('button','Tekrar dene','primary');b.onclick=retry;el.append(b);}el.hidden=false;}
 function hideStatus(el){el.hidden=true;el.replaceChildren();}
-const selectLaw='id,title,legislation_number,legislation_type,category,source_url,official_pdf_url,publication_date,entry_into_force,is_active,current_version_id,last_successful_check_at,last_text_change_at';
+const selectLaw='id,title,legislation_number,legislation_type,category,source_url,official_pdf_url,publication_date,entry_into_force,is_active,current_version_id,last_successful_check_at,last_text_change_at,short_title,home_priority,home_layout,home_notice';
 async function getRows(table,params,signal){
   const url=new URL(supabaseConfig.url+'/rest/v1/'+table);for(const [k,v] of Object.entries(params))url.searchParams.set(k,v);
   const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),20000);
@@ -282,18 +292,20 @@ function renderMenus(){
 }
 function docIcon(type){const ns='http://www.w3.org/2000/svg';const svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('class','doc-icon');svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','1.6');svg.setAttribute('aria-hidden','true');const p=document.createElementNS(ns,'path');p.setAttribute('d',type==='Kanun'?'M12 3v18M5 21h14M4 7h16M6 7 2 15h8L6 7Zm12 0-4 8h8l-4-8Z':'M6 2h8l4 4v16H6zM14 2v5h4M9 11h6M9 15h6M9 19h4');svg.append(p);return svg;}
 const REVIEW_SUFFIX=' — KONTROL BEKLİYOR';
-const pendingReview=l=>typeof l?.title==='string'&&l.title.endsWith(REVIEW_SUFFIX);
-const displayTitle=l=>pendingReview(l)?l.title.slice(0,-REVIEW_SUFFIX.length):l.title;
+const markedReview=l=>typeof l?.title==='string'&&l.title.endsWith(REVIEW_SUFFIX);
+const pendingReview=l=>markedReview(l)&&!['normal','annex'].includes(l.home_notice);
+const displayTitle=l=>markedReview(l)?l.title.slice(0,-REVIEW_SUFFIX.length):l.title;
+const cardTitle=l=>l.short_title?.trim()||displayTitle(l);
 function setReviewWarning(l,v){
   const el=$('review-warning'),data=v?.verification_details||{};
-  const pending=pendingReview(l)||data.review_status==='pending';
+  const pending=pendingReview(l)||(!['normal','annex'].includes(l.home_notice)&&data.review_status==='pending');
   el.hidden=!pending;el.replaceChildren();
   if(pending){el.append(node('strong','Kontrol bekliyor'),node('div',typeof data.review_reason==='string'&&data.review_reason?data.review_reason:'Bu kayıt kontrolü tamamlanmadan, kullanıcının onayıyla inceleme amacıyla eklenmiştir.'),node('div','Kesin uygulamadan önce resmî kaynağı esas alın.'));}
 }
 function makeCard(l){
-  const c=node('article',undefined,'law-card');const top=node('div',undefined,'card-top');top.append(docIcon(typeOf(l.legislation_type)));
+  const c=node('article',undefined,'law-card');if(l.home_layout==='list')c.dataset.layout='list';const top=node('div',undefined,'card-top');top.append(docIcon(typeOf(l.legislation_type)));
   const selected=prefs.favorites.includes(l.id),star=node('button',selected?'★':'☆','star');star.type='button';star.setAttribute('aria-label',selected?'Favorilerden çıkar':'Favorilere ekle');star.setAttribute('aria-pressed',String(selected));star.onclick=()=>toggleFavorite(l.id,star);top.append(star);
-  const b=node('button',displayTitle(l),'card-open');b.type='button';b.onclick=()=>openLaw(l);c.append(top,b,node('div',[typeOf(l.legislation_type),l.legislation_number].filter(Boolean).join(' · '),'card-meta'),node('div',l.category||'Kategorisiz','card-category'));if(pendingReview(l)){c.dataset.review='pending';c.append(node('div','Kontrol bekliyor','card-review'));}return c;
+  const b=node('button',cardTitle(l),'card-open');b.title=displayTitle(l);b.type='button';b.onclick=()=>openLaw(l);c.append(top,b,node('div',[typeOf(l.legislation_type),l.legislation_number].filter(Boolean).join(' · '),'card-meta'),node('div',l.category||'Kategorisiz','card-category'));if(pendingReview(l)){c.dataset.review='pending';c.append(node('div','Kontrol bekliyor','card-review'));}return c;
 }
 function clearFilters(){current.type='Tümü';current.query='';current.favOnly=false;current.scope='all';current.sort='default';$('library-search').value='';$('sort').value='default';document.querySelector('[name=scope][value=all]').checked=true;renderList();}
 function renderList(){
@@ -336,13 +348,20 @@ function setSources(l,v){
     else c.append(node('span',label));
   }
   const entries=[
-    ['Resmî Gazete’de son değişiklik',change?dateStr(change.date)+' · '+change.issue+' sayılı Resmî Gazete':'Değişiklik tablosundan belirlenemedi'],
+    ['Resmî Gazete’de son değişiklik',change?dateStr(change.date)+' · '+change.issue+' sayılı Resmî Gazete':'Kaynak metninde değişiklik kaydı bulunmuyor'],
     ['Sistem kayıt sürümü',String(v.version_number)],
     ['Son başarılı kaynak kontrolü',dateStr(l.last_successful_check_at)],
     ['İlk yayım tarihi',dateStr(l.publication_date)],
     ['Sistem kayıt yayım tarihi',dateStr(v.published_at)]
   ];
   $('metadata').replaceChildren(...entries.filter(x=>x[1]).map(([a,b])=>{const d=node('div');d.append(node('strong',a),node('span',b));return d;}));
+}
+function setAnnexLink(l){
+  const c=$('annex-links');c.replaceChildren();c.hidden=true;
+  if(l.home_notice!=='annex')return;
+  const a=sourceLink('Ekler — resmî mevzuat sayfası ↗',l.source_url);
+  if(!a||!['mevzuat.gov.tr','www.mevzuat.gov.tr'].includes(new URL(a.href).hostname))return;
+  c.append(a);c.hidden=false;
 }
 function applyReadPrefs(){const el=$('law-text');el.style.setProperty('--read-size',prefs.font+'px');el.style.setProperty('--read-spacing',({tight:1.4,normal:1.65,wide:1.95})[prefs.spacing]);el.dataset.width=prefs.width;el.dataset.alignment=previewAlignment;$('font-reset').textContent=String(prefs.font);$('font-minus').disabled=prefs.font<=10;$('font-plus').disabled=prefs.font>=26;$('read-width').value=prefs.width;$('line-spacing').value=prefs.spacing;}
 function keepPosition(callback){if(!readerReady){callback();return;}const anchor=currentAnchor&&anchors.get(currentAnchor);const before=anchor?.getBoundingClientRect().top;callback();if(anchor&&before!==undefined)window.scrollBy(0,anchor.getBoundingClientRect().top-before);}
@@ -395,7 +414,7 @@ async function checkHash(v){if(!v.sha256_hex||!globalThis.crypto?.subtle)throw E
 function resetSearch(){clearTimeout(searchTimer);$('text-search').value='';$('hit-count').textContent='';$('match-nav').hidden=true;hitGroups=[];hitIndex=0;clearHighlights($('law-text'));}
 async function openLaw(l,startAnchor){
   const token=++readToken;readerReady=false;law=l;version=null;currentAnchor=null;anchors=new Map();navEntries=[];metaOpen=false;
-  $('library').hidden=true;$('reader').hidden=false;$('read-title').textContent=displayTitle(l);setReviewWarning(l,null);$('breadcrumb').textContent=categoryOf(l.category)+' / '+typeOf(l.legislation_type);
+  $('library').hidden=true;$('reader').hidden=false;$('read-title').textContent=displayTitle(l);setReviewWarning(l,null);$('annex-links').hidden=true;$('breadcrumb').textContent=categoryOf(l.category)+' / '+typeOf(l.legislation_type);
   $('metadata').hidden=true;setSources(l,null);$('law-text').replaceChildren();resetSearch();applyReadPrefs();updateFavorites();window.scrollTo(0,0);status($('reader-status'),'Mevzuat yükleniyor','Resmî metin alınıyor.');
   try{
     const [vs,rows]=await Promise.all([getRows('legislation_versions',{select:'id,legislation_id,version_number,full_html,source_text,sha256_hex,publication_status,verified_at,published_at,verification_details',id:'eq.'+l.current_version_id,legislation_id:'eq.'+l.id,publication_status:'eq.published'}),allRows('legislation_articles',{select:'article_number,article_title,article_order,article_kind,article_anchor',version_id:'eq.'+l.current_version_id,legislation_id:'eq.'+l.id,order:'article_order.asc,id.asc'})]);
@@ -406,7 +425,7 @@ async function openLaw(l,startAnchor){
     if(v.source_text&&normalizeText(safe.fragment.textContent)!==normalizeText(v.source_text))throw Error('INTEGRITY');
     if(safe.warnings.length)throw Error('INTEGRITY');
     if(rows.some(r=>!safe.anchors.has(r.article_anchor)))throw Error('INTEGRITY');
-    $('law-text').replaceChildren(safe.fragment);anchors=safe.anchors;version=v;buildNav(rows);setSources(l,v);setReviewWarning(l,v);hideStatus($('reader-status'));readerReady=true;currentAnchor=navEntries[0]?.anchor||null;updateScrollPadding();
+    $('law-text').replaceChildren(safe.fragment);anchors=safe.anchors;version=v;buildNav(rows);setSources(l,v);setReviewWarning(l,v);setAnnexLink(l);hideStatus($('reader-status'));readerReady=true;currentAnchor=navEntries[0]?.anchor||null;updateScrollPadding();
     if(startAnchor&&anchors.has(startAnchor))requestAnimationFrame(()=>jump(startAnchor));else{recordLast();}
   }catch(e){if(token!==readToken)return;status($('reader-status'),'Mevzuat görüntülenemedi',errorMessage(e),()=>openLaw(l,startAnchor));}
 }
@@ -461,7 +480,7 @@ renderList();loadList();
       <div class="search-row reader-search"><label class="search-box"><span aria-hidden="true">⌕</span><input id="text-search" type="search" placeholder="Mevzuat içinde ara…" autocomplete="off" aria-label="Mevzuat metninde ara"></label><span id="hit-count" aria-live="polite" class="hit-count"></span><div id="match-nav" hidden><button id="match-prev" type="button" aria-label="Önceki arama sonucu">↑</button><button id="match-next" type="button" aria-label="Sonraki arama sonucu">↓</button></div></div>
     </div>
   </div>
-  <div class="container"><div id="review-warning" class="review-banner" role="status" hidden></div><div id="reader-status" class="status" role="status" hidden></div><article id="law-text" class="law-text" data-width="full"></article></div>
+  <div class="container"><div id="review-warning" class="review-banner" role="status" hidden></div><div id="reader-status" class="status" role="status" hidden></div><article id="law-text" class="law-text" data-width="full"></article><div id="annex-links" class="annex-links" hidden></div></div>
 </main>
 <div id="network-status" role="status" class="network-status" hidden>İnternet bağlantısı yok. Yüklü metni okumaya devam edebilirsiniz.</div>
 <noscript>MEVZUAT360 için JavaScript etkin olmalıdır.</noscript>
