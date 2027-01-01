@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="tr"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hLpKKNwgtyzc9bfZ7ByhDhCE54ngRA6pEgSz/oT0RqA='; style-src 'sha256-UzJWsgJG1TPd+Qg5bUksBo+GRxr1kaJrDEy/qm1+Dzk='; connect-src https://vshpqrhwpfyslgxammca.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-gmiqsyvpsBjHtq8JN7j039efIdviU3kHBdSZLglCHqc='; style-src 'sha256-UzJWsgJG1TPd+Qg5bUksBo+GRxr1kaJrDEy/qm1+Dzk='; connect-src https://vshpqrhwpfyslgxammca.supabase.co; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>MEVZUAT360 · Yönetim</title>
 <style>
@@ -45,6 +45,10 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.65 system-ui;padding
 <label>Resmî PDF<input type="url" name="official_pdf_url"></label>
 <div id="links"></div><p><button>Bilgileri kaydet</button></p>
 <small>Bu işlem resmî metni değiştirmez. İlk yayın yapılana kadar kayıt pasif kalır.</small></form>
+<form id="home-edit" hidden><hr><h2>Kütüphane görünümü</h2>
+<label>Kısa görünen ad<input name="short_title" maxlength="160" placeholder="Boş bırakılırsa tam başlık kullanılır"></label>
+<div class="pair"><label>Öncelik sırası<input name="home_priority" type="number" min="1" max="9999" step="1" placeholder="Boş: normal; 1: ilk sıra"></label><label>Gösterim biçimi<select name="home_layout"><option value="card">Kart</option><option value="list">Liste satırı</option></select></label></div>
+<button>Görünümü kaydet</button><small> Yalnızca ana ekranı değiştirir; tam başlık ve mevzuat metni korunur.</small></form>
 <div id="history" hidden><hr><h2>Sürüm ve kontrol</h2><p id="info"></p>
 <button id="check">Güncelle</button> <small>Resmî kaynağı kontrol et ve karşılaştır</small>
 <div id="diff"></div><h2>Sürüm arşivi</h2><div id="archive"></div><pre id="body" hidden></pre>
@@ -56,12 +60,12 @@ let token='',timer,epoch=0,current=null,busy=false;
 function note(s){$('msg').textContent=s;if(s)$('msg').scrollIntoView({block:'nearest'})}
 function clearSession(){
  epoch++;clearTimeout(timer);token='';current=null;
- $('login').reset();$('edit').reset();$('desk').hidden=$('out').hidden=true;$('login').hidden=false;
+ $('login').reset();$('edit').reset();$('home-edit').reset();$('home-edit').hidden=true;$('desk').hidden=$('out').hidden=true;$('login').hidden=false;
  for(const id of ['list','links','info','log','archive','body','diff','heading'])$(id).replaceChildren();
 }
 async function api(path,data,auth=token,method=data?'POST':'GET'){
  const generation=epoch;
- const r=await fetch(base+path,{method,headers:{apikey:key,'Content-Type':'application/json',...(auth?{Authorization:'Bearer '+auth}:{})},body:data?JSON.stringify(data):undefined,credentials:'omit',redirect:'error',cache:'no-store',signal:AbortSignal.timeout(18000)});
+ const r=await fetch(base+path,{method,headers:{apikey:key,'Content-Type':'application/json',...(method==='PATCH'?{Prefer:'return=representation'}:{}),...(auth?{Authorization:'Bearer '+auth}:{})},body:data?JSON.stringify(data):undefined,credentials:'omit',redirect:'error',cache:'no-store',signal:AbortSignal.timeout(18000)});
  const result=await r.text();
  if(epoch!==generation)throw Error('Oturum kapandı.');
  if(!r.ok){
@@ -165,13 +169,14 @@ async function load(id){
  await select(rows.find(x=>x.id===id)||rows[0])
 }
 async function select(l){
- current=l||null;$('edit').reset();$('history').hidden=$('body').hidden=true;
+ current=l||null;$('edit').reset();$('home-edit').reset();$('home-edit').hidden=true;$('history').hidden=$('body').hidden=true;
  for(const id of ['diff','archive','body','log','links','info'])$(id).replaceChildren();
  for(const b of $('list').children)b.setAttribute('aria-pressed',String(b.dataset.id===l?.id));
  $('heading').textContent=l?'Kayıt bilgileri':'Yeni mevzuat';
  const f=$('edit').elements;f.legislation_number.readOnly=f.source_url.readOnly=!!l?.current_version_id;f.is_active.options[1].disabled=!l?.current_version_id;
  if(!l)return;
  for(const el of f)if(el.name)el.value=l[el.name]??'';
+ const h=$('home-edit').elements;h.short_title.value=l.short_title??'';h.home_priority.value=l.home_priority??'';h.home_layout.value=l.home_layout??'card';$('home-edit').hidden=false;
  if(l.legislation_number==='19819'&&l.source_url==='https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.19819.htm'){
  const a=put($('links'),'a','Doğrulanmış Word ↗');a.href=l.source_url.replace(/htm$/,'doc');a.rel='noopener';a.target='_blank'}
  const [vs,hs]=await Promise.all([read('legislation_versions?select=id,version_number,publication_status,imported_at&legislation_id=eq.'+l.id+'&order=version_number.desc'),read('legislation_update_history?select=checked_at,update_method,change_status,approval_status&legislation_id=eq.'+l.id+'&order=checked_at.desc')]);
@@ -187,6 +192,15 @@ $('edit').onsubmit=e=>{e.preventDefault();task(async()=>{
  await authorize();
  const id=await rpc('yon_save',{p_id:current?.id??null,p_stamp:current?.updated_at??null,p_fields:fields});
  await load(id);note('Kayıt bilgileri kaydedildi.')
+})};
+$('home-edit').onsubmit=e=>{e.preventDefault();task(async()=>{
+ const l=current;if(!l?.id)throw Error('Önce mevzuat seçin.');
+ const h=$('home-edit').elements;
+ const fields={short_title:h.short_title.value.trim()||null,home_priority:h.home_priority.value===''?null:Number(h.home_priority.value),home_layout:h.home_layout.value};
+ if(fields.home_priority!==null&&(!Number.isInteger(fields.home_priority)||fields.home_priority<1||fields.home_priority>9999))throw Error('Öncelik 1–9999 arasında olmalıdır.');
+ await authorize();const rows=await api('/rest/v1/legislation?id=eq.'+encodeURIComponent(l.id)+'&updated_at=eq.'+encodeURIComponent(l.updated_at)+'&select=id,short_title,home_priority,home_layout',fields,token,'PATCH');
+ if(!Array.isArray(rows)||rows.length!==1||rows[0].id!==l.id||Object.keys(fields).some(k=>rows[0][k]!==fields[k]))throw Error('Görünüm kaydı doğrulanamadı. Yenileyip tekrar deneyin.');
+ await load(l.id);note('Kütüphane görünümü kaydedildi.')
 })};
 async function version(id){
  if(!id)return {source_text:''};
