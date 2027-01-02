@@ -1,39 +1,488 @@
 <!doctype html>
-<html lang="tr">
+<html lang="tr" data-theme="light">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#123b62">
-  <meta name="description" content="MEVZUAT360 başlangıç sayfası">
-  <title>MEVZUAT360</title>
-  <style>
-    :root{color-scheme:light;--navy:#123b62;--accent:#1573b8;--text:#183349;--muted:#536779;--line:#dce5ed;--bg:#f5f8fb}
-    *{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;flex-direction:column;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
-    .wrap{width:min(100% - 2.5rem,52rem);margin-inline:auto}header{background:var(--navy);color:white;padding:1rem 0}
-    .brand{font-size:1.35rem;font-weight:750;letter-spacing:.025em}.brand span{color:#b9e0ff}main{flex:1;display:grid;align-content:center;padding-block:clamp(3rem,8vw,7rem)}
-    .eyebrow{color:var(--accent);font-size:.8rem;letter-spacing:.12em;font-weight:750}
-    h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.1;margin:.6rem 0 1rem;letter-spacing:-.035em}
-    .intro{font-size:1.1rem;max-width:42rem;color:var(--muted);margin-bottom:2rem}.panel{padding:clamp(1rem,4vw,1.75rem);background:white;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:.65rem}
-    .panel h2{font-size:1rem;margin:0;color:var(--muted)}.panel p{font-size:1.25rem;font-weight:650;margin:.5rem 0 1rem}a{color:#115e98;font-weight:650}
-    a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}.note{color:var(--muted);font-size:.86rem;margin-top:1rem}
-    footer{border-top:1px solid var(--line);padding:1.25rem 0;font-size:.8rem;color:var(--muted)}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#102f52">
+<meta name="description" content="MEVZUAT360 – Dijital Mevzuat Kütüphanesi">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mLOmcVnN/w6u+ULwnVQS0rFxhVJP0AilynfiSBbyO0s='; style-src 'sha256-cTyo9zrLBILCWE0HGU/kBxSA0DcuP57XbjMW0ysd1QE='; connect-src https://vshpqrhwpfyslgxammca.supabase.co; img-src 'self' data: https://*.gov.tr https://gov.tr; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
+<title>MEVZUAT360</title>
+<link rel="preconnect" href="https://vshpqrhwpfyslgxammca.supabase.co" crossorigin>
+<style>
+:root{color-scheme:light;--navy:#102f52;--nav2:#19466f;--blue:#2463a0;--link:#174c80;--bg:#f1f5f9;--paper:#fff;--panel:#eaf1f8;--fg:#13283f;--body:#111827;--muted:#526273;--line:#cdd8e3;--focus:#1974bf;--star:#a87308;--shadow:0 2px 8px #15345310}
+:root[data-theme=dark]{color-scheme:dark;--navy:#102f52;--nav2:#19466f;--blue:#2c6eb0;--link:#9dccff;--bg:#111c2c;--paper:#182536;--panel:#24364b;--fg:#f1f5f9;--body:#f1f5f9;--muted:#b9c8d9;--line:#40546d;--focus:#9dccff;--star:#ffcf58;--shadow:none}
+*{box-sizing:border-box} [hidden]{display:none!important}
+html{scroll-padding-top:126px}body{margin:0;min-width:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}button,select{background:var(--paper);color:var(--fg);border:1px solid var(--line);border-radius:7px;min-height:38px;padding:6px 10px}button:hover:not(:disabled){filter:brightness(.96)}a{color:var(--link)}h1{margin:0;font-size:1.25rem;line-height:1.25} .muted{color:var(--muted);font-size:.83rem}.centered{text-align:center}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.container,.top-inner{width:min(100% - 32px,1700px);margin-inline:auto}.topbar{background:var(--navy);color:white}.top-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:13px}.brand{border:0;background:transparent;color:white;display:flex;align-items:center;gap:10px;text-align:left;padding:0;min-width:0}.brand strong{font-size:clamp(1.1rem,2.5vw,1.55rem);letter-spacing:.02em;line-height:1.15;display:block}.brand strong span{color:#bcdcff}.brand small{display:block;color:#c7dbef;font-size:.72rem;font-weight:400}.brand-icon{font-size:2rem;line-height:1}.top-actions{display:flex;gap:8px;align-items:center}.top-btn{background:#ffffff12;color:white;border-color:#ffffff30;display:flex;align-items:center;gap:5px;justify-content:center;min-width:42px;font-size:1.15rem}.top-btn[aria-pressed=true]{color:#ffd45a;background:#ffffff26}.theme-wrap{position:relative}.theme-menu{position:absolute;z-index:30;right:0;top:calc(100% + 5px);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:5px;box-shadow:var(--shadow);min-width:130px}.theme-menu button{width:100%;text-align:left;display:block;border:none}.theme-menu button[aria-pressed=true]{background:var(--panel);font-weight:700}
+.library{display:flex;flex-direction:column;min-height:calc(100vh - 72px)}.categories{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;background:var(--nav2);padding:5px max(16px,calc((100vw - 1700px)/2));}.categories button{flex:1 1 135px;min-width:0;max-width:450px;white-space:normal;overflow-wrap:anywhere;color:white;border:0;background:transparent;font-weight:700;font-size:.88rem;min-height:40px}.categories button[aria-pressed=true]{background:#fff;color:#12365d}.library-content{padding-block:18px 30px;flex:1}.types{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:13px}.types button{font-size:.86rem;padding:6px 14px}.types button[aria-pressed=true],.primary{background:var(--blue);color:#fff;border-color:var(--blue);font-weight:600}.search-row{display:flex;gap:8px;align-items:center;min-width:0}.search-box{display:flex;align-items:center;gap:10px;flex:1;min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding-inline:10px;min-height:44px}.search-box span{font-size:1.6rem;color:var(--link)}.search-box input{min-width:0;width:100%;background:transparent;color:var(--body);border:0;padding:9px 0;outline-offset:0}.search-box input::placeholder{color:var(--muted)}.search-options{display:flex;gap:16px;flex-wrap:wrap;margin:7px 0 17px;font-size:.84rem;color:var(--muted)}.search-options label{display:flex;align-items:center;gap:4px}.search-options input{accent-color:var(--blue)}.subtle{background:transparent}.result-toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:18px 0 12px;flex-wrap:wrap}.selects{display:flex;gap:8px;flex-wrap:wrap}.selects label{font-size:.73rem;color:var(--muted);display:grid;gap:2px}.selects select{font-size:.83rem;min-height:36px}.card-grid{display:grid;--cols:2;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:10px}.law-card{background:var(--paper);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:10px;display:flex;flex-direction:column;min-height:120px;aspect-ratio:1.12;position:relative;overflow-wrap:anywhere;min-width:0}.law-card:focus-within,.law-card:hover{border-color:var(--blue)}.card-top{display:flex;justify-content:space-between;align-items:center;gap:4px}.doc-icon{color:var(--link);width:26px;height:26px;flex-shrink:0}.star{background:transparent;color:var(--muted);font-size:1.45rem;border:0;padding:0;min-width:34px;min-height:36px;line-height:1}.star[aria-pressed=true]{color:var(--star)}.card-open{background:transparent;border:0;padding:6px 0;color:var(--fg);font-weight:650;text-align:left;flex:1;min-height:0;overflow-wrap:anywhere;line-height:1.3}.card-open:after{content:"";position:absolute;inset:0;z-index:1}.card-top .star{position:relative;z-index:2}.card-meta{font-size:.72rem;color:var(--muted);line-height:1.3}.card-category{font-size:.68rem;color:var(--link)}.status{padding:30px 16px;background:var(--paper);border:1px solid var(--line);border-radius:10px;text-align:center;color:var(--muted);margin:12px 0}.status strong{display:block;color:var(--fg);font-size:1.05rem;margin-bottom:6px}.status button{display:block;margin:12px auto 0}.footer{border-top:1px solid var(--line);padding:13px 0;color:var(--muted);font-size:.78rem}.footer .container{display:flex;justify-content:space-between;gap:8px}.network-status{position:fixed;bottom:12px;left:12px;right:12px;z-index:40;background:var(--paper);color:var(--body);border:2px solid #c58b28;border-radius:8px;padding:10px;box-shadow:var(--shadow);text-align:center}
+.reader{background:var(--paper);min-height:calc(100vh - 72px)}.reader-head{padding:14px 0 16px}.back{background:transparent;border:0;color:var(--link);font-weight:600;padding-left:0}.reader-title{display:flex;align-items:center;justify-content:center;gap:12px;text-align:center;margin:8px 0}.reader-title h1{font-size:clamp(1.15rem,2.8vw,1.8rem);overflow-wrap:anywhere}.sources{display:flex;justify-content:center;flex-wrap:wrap;gap:7px 18px;margin-top:8px;font-size:.83rem}.sources button{padding:0;border:none;background:transparent;color:var(--link);min-height:30px;text-decoration:underline}.sources a{display:flex;align-items:center;min-height:30px}.metadata{margin:8px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;background:var(--panel);border-radius:8px;padding:12px;font-size:.83rem}.metadata div strong{display:block;color:var(--muted);font-size:.75rem}.reader-tools{position:sticky;top:0;z-index:10;background:var(--panel);border-block:1px solid var(--line);padding:7px 0;box-shadow:var(--shadow)}.read-controls{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:6px}.font-controls{display:flex;gap:3px;margin-left:auto}.read-controls button,.read-controls select,.match-nav button{font-size:.84rem;min-height:36px}.font-controls button{min-width:36px}.select-compact select{max-width:100%;padding:5px}.reader-search .search-box{min-height:38px}.reader-search input{padding:6px 0;font-size:.9rem}.hit-count{font-size:.8rem;white-space:nowrap;color:var(--muted)}#match-nav{display:flex;gap:4px}.law-text{--read-size:16px;--read-spacing:1.65;max-width:100%;width:100%;margin:0 auto;background:var(--paper);color:var(--body);font-size:var(--read-size);line-height:var(--read-spacing);padding:22px 0 48px;overflow-wrap:anywhere;word-break:normal}.law-text[data-width=normal]{width:85%}.law-text[data-width=narrow]{width:70%}.law-text p{margin:.55em 0}.law-text p:empty{display:none}.law-text [data-law-anchor]{scroll-margin-top:8px}.law-text table{border-collapse:collapse;max-width:100%;font-size:inherit}.law-text td,.law-text th{border:1px solid var(--line);padding:.4em;vertical-align:top}.law-text .table-scroll{max-width:100%;overflow-x:auto;margin:1em 0}.law-text img{max-width:100%;height:auto;vertical-align:middle}.law-text pre{white-space:pre-wrap}.law-text mark{background:#fff176;color:#111827}.law-text mark.active-hit{background:#ffb74d;color:#111827;outline:2px solid #a65b00}.law-text h1,.law-text h2,.law-text h3,.law-text h4{font-size:1.1em}.law-text .article-heading{color:var(--link)}.law-text .section-heading{text-align:center;color:var(--link)}
+@media(min-width:360px){.card-grid{--cols:3}.card-grid[data-density=small]{--cols:4}.card-grid[data-density=large]{--cols:2}}
+@media(min-width:650px){.card-grid{--cols:4}.card-grid[data-density=small]{--cols:5}.card-grid[data-density=large]{--cols:3}}
+@media(min-width:650px) and (max-height:550px) and (orientation:landscape){.card-grid{--cols:5}.card-grid[data-density=small]{--cols:6}.card-grid[data-density=large]{--cols:4}}
+@media(min-width:900px) and (min-height:551px){.card-grid{--cols:6}.card-grid[data-density=small]{--cols:7}.card-grid[data-density=large]{--cols:5}}
+@media(min-width:1440px){.card-grid{--cols:8}.card-grid[data-density=small]{--cols:9}.card-grid[data-density=large]{--cols:7}}
+@media(max-width:600px){.container,.top-inner{width:calc(100% - 20px)}.top-inner{padding-block:10px}.brand-icon{font-size:1.6rem}.brand small{font-size:.64rem}.categories{padding:4px 5px;gap:3px}.categories button{flex:1 1 22%;font-size:.69rem;padding:5px 2px;min-height:38px}.library-content{padding-top:12px}.card-grid{gap:6px}.law-card{padding:6px;min-height:115px;aspect-ratio:auto}.card-open{font-size:.79rem}.card-meta,.card-category{font-size:.65rem}.card-grid[data-density=small] .card-open{font-size:.72rem}.doc-icon{width:21px;height:21px}.law-text[data-width=normal]{width:94%}.law-text[data-width=narrow]{width:88%}.read-controls .select-compact{flex:1 1 40%}.read-controls .select-compact select{width:100%}.reader-title h1{font-size:1.1rem}.read-controls button,.read-controls select{min-height:38px}.reader-search .hit-count{font-size:.72rem}.search-options{gap:8px;font-size:.79rem}}
+@media(max-width:355px){.card-grid[data-density=small]{--cols:3}.brand small{display:none}.top-actions{gap:4px}.top-btn{min-width:34px}.read-controls .font-controls{margin-left:0}.categories button{font-size:.65rem}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+.read-controls .back{padding-inline:8px;background:var(--paper);border:1px solid var(--line);white-space:nowrap}
+
+/* Approved default alignment: only paragraph layout changes; headings and official tables are preserved. */
+.law-text[data-alignment="justify"] p:where(:not(.section-heading):not(.article-heading)){text-align:justify;text-align-last:start;-webkit-hyphens:auto;hyphens:auto}.law-text[data-alignment="justify"] table p{ text-align:start;text-align-last:auto;-webkit-hyphens:none;hyphens:none}
+
+/* TOP-002: kullanıcı tanımlı kart/liste düzeni. */
+.law-card[data-layout=list]{grid-column:1/-1;aspect-ratio:auto;min-height:58px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:8px 12px}
+.law-card[data-layout=list] .card-top{grid-row:1/3;gap:6px}.law-card[data-layout=list] .card-open{grid-column:2;padding:0;min-height:26px}.law-card[data-layout=list] .card-meta{grid-column:2}.law-card[data-layout=list] .card-category{grid-column:3;grid-row:1}.law-card[data-layout=list] .card-review{grid-column:3;grid-row:2;margin:0}
+@media(max-width:600px){.law-card[data-layout=list]{grid-template-columns:auto minmax(0,1fr);padding:7px 8px;gap:2px 7px}.law-card[data-layout=list] .card-top{grid-row:1/4}.law-card[data-layout=list] .card-category,.law-card[data-layout=list] .card-review{grid-column:2;grid-row:auto}.law-card[data-layout=list] .star{min-width:24px}}
+.annex-links{margin:0 0 24px;padding:14px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}.annex-links a{font-weight:650}
+/* TOP-002: kontrolü tamamlanmamış kayıtların açık/koyu temada görünür ayrımı. */
+:root{--review-bg:#fff3d5;--review-border:#c88b21;--review-text:#7b4b00}
+:root[data-theme=dark]{--review-bg:#382b16;--review-border:#e0ac4f;--review-text:#ffdc94}
+.law-card[data-review=pending]{background:var(--review-bg);border-color:var(--review-border);aspect-ratio:auto}
+.law-card[data-review=pending]:hover,.law-card[data-review=pending]:focus-within{border-color:var(--review-border)}
+.card-review{color:var(--review-text);font-size:.7rem;font-weight:700;line-height:1.25;margin-top:5px;overflow-wrap:anywhere}
+.review-banner{padding:12px 14px;margin:14px auto 4px;background:var(--review-bg);border:1px solid var(--review-border);border-left:4px solid var(--review-border);border-radius:8px;color:var(--review-text);font-size:.9rem;line-height:1.5}
+.review-banner strong{display:block;margin-bottom:3px}
+
+</style>
+<script type="module">
+// GIT-003: Tarayıcı için yalnızca açık bağlantı bilgileri.
+// Yetkilendirme, veri tabanı GRANT ve RLS politikalarıyla sağlanır.
+// Veritabanı parolası, secret key ve service_role burada saklanmaz.
+const supabaseConfig = Object.freeze({
+  url: "https://vshpqrhwpfyslgxammca.supabase.co",
+  publishableKey: "sb_publishable_Oc55BY4K0TYN95IElyM-8g_gaYu1k6j"
+});
+
+const CATEGORY_NAMES = ['TÜKETİCİ','İÇ TİCARET','KOOPERATİF','ESNAF'];
+const BASE_TYPES = ['Kanun','Yönetmelik','Tebliğ'];
+function fold(s) {
+  return String(s ?? '').toLocaleLowerCase('tr-TR').normalize('NFD').replace(/\p{M}/gu,'').replace(/ı/g,'i');
+}
+function categoryOf(raw) {
+  const s=fold(raw).trim();
+  if (s.includes('tuketici')) return CATEGORY_NAMES[0];
+  if (s.includes('kooperatif')) return CATEGORY_NAMES[2];
+  if (s.includes('esnaf') || s.includes('sanatkar')) return CATEGORY_NAMES[3];
+  if (s.includes('ic ticaret') || s.includes('perakende') || s.includes('ticaret sicil') || s.includes('sirket')) return CATEGORY_NAMES[1];
+  return raw?.trim() || 'Kategorisiz';
+}
+function typeOf(raw) {
+  const str=String(raw??'').trim();
+  return BASE_TYPES.find(t=>fold(t)===fold(str)) || str;
+}
+function filterLaws(laws,{cat,type,query,scope,favOnly,favorites,sort}) {
+  const q=fold(query).trim();
+  return laws.filter(l=>(!favOnly || favorites.includes(l.id)) &&
+    (favOnly || (q && scope==='all') || categoryOf(l.category)===cat) &&
+    (type==='Tümü' || fold(typeOf(l.legislation_type))===fold(type)) &&
+    (!q || fold(displayTitle(l)+' '+cardTitle(l)+' '+(l.legislation_number??'')+(pendingReview(l)?' Kontrol bekliyor':'')).includes(q)))
+    .sort((a,b)=>{
+      const pa=a.home_priority??Infinity,pb=b.home_priority??Infinity;
+      if(pa!==pb)return pa<pb?-1:1;
+      if(pa===Infinity&&a.home_layout!==b.home_layout)return a.home_layout==='list'?1:b.home_layout==='list'?-1:0;
+      return sort==='az'?cardTitle(a).localeCompare(cardTitle(b),'tr'):sort==='za'?cardTitle(b).localeCompare(cardTitle(a),'tr'):0;
+    });
+}
+const validId=id=>typeof id==='string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id);
+const validAnchor=s=>typeof s==='string' && /^[a-zA-Z][a-zA-Z0-9_-]*$/.test(s);
+function safeUrl(raw,base) {
+  if (!raw || typeof raw!=='string') return null;
+  try { const u=new URL(raw,base);return u.protocol==='https:' && !u.username && !u.password ? u.href:null; } catch{return null;}
+}
+// Only links explicitly confirmed on the official Mevzuat Bilgi Sistemi detail page.
+// Verify and add future records to this registry rather than guessing a Word endpoint.
+const VERIFIED_WORD_LINKS = new Map([
+  ['19819|/MevzuatMetin/yonetmelik/7.5.19819.htm','https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.19819.doc']
+]);
+function officialWordUrl(law) {
+  const verifiedSource=safeUrl(law?.source_url);
+  if(!verifiedSource)return null;
+  const u=new URL(verifiedSource);
+  if(!['mevzuat.gov.tr','www.mevzuat.gov.tr'].includes(u.hostname)||u.port)return null;
+  return VERIFIED_WORD_LINKS.get(String(law.legislation_number??'')+'|'+u.pathname)||null;
+}
+// Read only the official amendment-history table, never an arbitrary date in the text.
+// Work on the already sanitized, integrity-checked version.
+function publicationDate(value) {
+  const m=String(value??'').trim().match(/^(\d{1,2})[/.](\d{1,2})[/.](\d{4})$/);
+  if(!m)return null;
+  const [,dd,mm,yyyy]=m,d=Number(dd),mo=Number(mm),y=Number(yyyy);
+  if(y<1800||mo<1||mo>12||d<1||d>31)return null;
+  const check=new Date(Date.UTC(y,mo-1,d));
+  if(check.getUTCFullYear()!==y||check.getUTCMonth()!==mo-1||check.getUTCDate()!==d)return null;
+  return [yyyy,mm.padStart(2,'0'),dd.padStart(2,'0')].join('-');
+}
+function amendmentHeading(s) {
+  const t=fold(s).replace(/\s+/g,' ');
+  return /resm[i] gazet/.test(t)&&/degisiklik yapan|degistiren|degisikliklerin|degisiklik yapilmasina/.test(t);
+}
+function latestGazette(root) {
+  const results=[];
+  for(const table of root.querySelectorAll('table')){
+    let inAmendments=amendmentHeading(table.caption?.textContent||'');
+    for(const row of table.rows){
+      const cells=Array.from(row.cells,c=>c.textContent.trim().replace(/\s+/g,' '));
+      const joined=cells.join(' ');
+      if(amendmentHeading(joined)){inAmendments=true;continue;}
+      if(!inAmendments)continue;
+      for(let i=0;i<cells.length-1;i++){
+        const date=publicationDate(cells[i]),issue=cells[i+1];
+        if(date&&/^\d{4,6}$/.test(issue))results.push({date,issue});
+      }
+    }
+  }
+  // Prefer the newest publication date, with issue as a deterministic tie-breaker.
+  return results.sort((a,b)=>b.date.localeCompare(a.date)||Number(b.issue)-Number(a.issue))[0]||null;
+}
+function gazetteLink(law,change) {
+  if(!change)return null;
+  const verifiedSource=safeUrl(law?.source_url);
+  if(verifiedSource){
+    const u=new URL(verifiedSource);
+    if(['mevzuat.gov.tr','www.mevzuat.gov.tr'].includes(u.hostname)&&!u.port&&
+       u.pathname==='/MevzuatMetin/yonetmelik/7.5.19819.htm'&&String(law.legislation_number)==='19819'&&
+       change.date==='2026-01-30'&&change.issue==='33153'){
+      // Exact amendment text, confirmed in the official issue's index.
+      return {url:'https://www.resmigazete.gov.tr/eskiler/2026/01/20260130-2.htm',direct:true};
+    }
+  }
+  // Without an individually verified article URL, only link to the dated official issue index.
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(change.date)||!/^\d{4,6}$/.test(change.issue))return null;
+  const [y,m,d]=change.date.split('-');
+  if(publicationDate(d+'/'+m+'/'+y)!==change.date)return null;
+  return {url:'https://www.resmigazete.gov.tr/fihrist?tarih='+change.date,direct:false};
+}
+function normalizeText(s){return String(s??'').normalize('NFC').replace(/\s+/gu,'');}
+const ALLOWED=new Set('div p b strong i em span sup sub table tbody thead tfoot tr td th a img br u s strike del ins h1 h2 h3 h4 h5 h6 ol ul li dl dt dd blockquote hr pre code caption colgroup col section article figure figcaption small center'.split(' '));
+const DROP=new Set('script style iframe object embed svg math template noscript link meta base input button select textarea form audio video source canvas'.split(' '));
+const RASTER=/^data:image\/(?:png|jpeg|gif|webp);base64,[A-Za-z0-9+/]+={0,2}$/i;
+function sanitizeHtml(html,base) {
+  // Parse only in inert template; never attach untrusted source nodes or attributes to the page.
+  const template=document.createElement('template');template.innerHTML=html;
+  const result=document.createDocumentFragment(), anchors=new Map(), warnings=[];
+  const rootSrc=safeUrl(base);
+  function imageSrc(raw){
+    if(raw?.length<=2_000_000 && RASTER.test(raw))return raw;
+    const u=safeUrl(raw,base);if(!u)return null;
+    const host=new URL(u).hostname;
+    return (host.endsWith('.gov.tr') || host==='gov.tr')?u:null;
+  }
+  function copy(n){
+    if(n.nodeType===Node.TEXT_NODE)return document.createTextNode(n.data);
+    if(n.nodeType!==Node.ELEMENT_NODE)return null;
+    const tag=n.localName.toLowerCase();
+    if(n.namespaceURI!=='http://www.w3.org/1999/xhtml'||DROP.has(tag)){warnings.push('Engellenen öğe: '+tag);return null;}
+    const allowed=ALLOWED.has(tag);
+    let out=allowed?document.createElement(tag):document.createDocumentFragment();
+    if(!allowed) warnings.push('Biçim kaldırıldı: '+tag);
+    if(allowed){
+      const id=n.getAttribute('id')||n.getAttribute('name');
+      if(validAnchor(id)&&!anchors.has(id)){out.id='law-'+id;out.dataset.lawAnchor=id;anchors.set(id,out);}
+      if(tag==='a'){
+        const href=n.getAttribute('href');
+        if(href?.startsWith('#')&&validAnchor(href.slice(1))){out.href='#law-'+href.slice(1);out.dataset.lawLink=href.slice(1);}
+        else {const u=safeUrl(href,rootSrc);if(u){out.href=u;out.target='_blank';out.rel='noopener noreferrer';}}
+      }
+      if(tag==='img'){
+        const src=imageSrc(n.getAttribute('src'));
+        if(!src){warnings.push('Güvenli olmayan görsel engellendi');return document.createTextNode(n.getAttribute('alt')||'');}
+        out.src=src;out.alt=n.getAttribute('alt')||'';out.referrerPolicy='no-referrer';
+      }
+      if(tag==='td'||tag==='th'||tag==='col')for(const a of ['rowspan','colspan','span']){
+        const v=n.getAttribute(a);if(/^\d{1,4}$/.test(v??'')&&Number(v)>0)out.setAttribute(a,v);
+      }
+      if(tag==='ol'||tag==='li'){for(const a of ['start','value']){let v=n.getAttribute(a);if(/^-?\d{1,6}$/.test(v??''))out.setAttribute(a,v);}}
+      const title=n.getAttribute('title');if(title)out.title=title;
+    }
+    for(const child of n.childNodes){const c=copy(child);if(c)out.append(c);}
+    if(tag==='table'){const wrapper=document.createElement('div');wrapper.className='table-scroll';wrapper.tabIndex=0;wrapper.setAttribute('aria-label','Mevzuat tablosu');wrapper.append(out);return wrapper;}
+    return out;
+  }
+  for(const child of template.content.childNodes){const c=copy(child);if(c)result.append(c);}
+  return {fragment:result,anchors,warnings};
+}
+function clearHighlights(root){
+  for(const m of root.querySelectorAll('mark[data-mevzuat-hit]')) m.replaceWith(document.createTextNode(m.textContent));
+  root.normalize();
+}
+// Index visible text across inline tags. A separator between block containers
+// prevents matching a word made of two unrelated paragraphs.
+function highlightMatches(root,query){
+  clearHighlights(root);
+  const q=fold(query).trim();if(!q)return [];
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  const index=[], byNode=new Map();let str='',node,previousBlock=null;
+  const block=n=>n.parentElement.closest('p,h1,h2,h3,h4,h5,h6,td,th,li,pre,blockquote,div,section')||root;
+  while((node=walker.nextNode())){
+    const b=block(node);if(previousBlock && b!==previousBlock){str+='\n';index.push(null);}previousBlock=b;
+    let offset=0;
+    for(const cp of node.data){
+      const f=fold(cp);let start=offset;offset+=cp.length;
+      if(!f) continue;
+      str+=f;
+      for(let k=0;k<f.length;k++)index.push({node,start,end:offset});
+    }
+  }
+  let from=0, found, hit=0;
+  while((found=str.indexOf(q,from))!==-1){
+    const positions=index.slice(found,found+q.length);from=found+q.length;
+    if(positions.some(x=>!x))continue;
+    const ranges=[];
+    for(const p of positions){const last=ranges.at(-1);if(last?.node===p.node&&p.start<=last.end)last.end=Math.max(last.end,p.end);else ranges.push({...p});}
+    if(!ranges.length)continue;
+    for(const r of ranges){if(!byNode.has(r.node))byNode.set(r.node,[]);byNode.get(r.node).push({...r,hit});}hit++;
+  }
+  const groups=Array.from({length:hit},()=>[]);
+  for(const [n,ranges] of byNode){
+    const frag=document.createDocumentFragment();let end=0;
+    for(const r of ranges){if(r.start>end)frag.append(document.createTextNode(n.data.slice(end,r.start)));const m=document.createElement('mark');m.dataset.mevzuatHit=String(r.hit);m.textContent=n.data.slice(r.start,r.end);frag.append(m);groups[r.hit].push(m);end=r.end;}
+    frag.append(document.createTextNode(n.data.slice(end)));n.replaceWith(frag);
+  }
+  return groups;
+}
+
+const $=id=>document.getElementById(id);
+const previewAlignment='justify';
+const node=(tag,text,cls)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el;};
+const settingsKey='mevzuat360:preferences:v1';
+const defaults={theme:'light',density:'normal',font:16,width:'full',spacing:'normal',favorites:[],last:null};
+function loadPrefs(){try{const p=JSON.parse(localStorage.getItem(settingsKey)||'{}');return {...defaults,theme:['light','dark','auto'].includes(p.theme)?p.theme:'light',density:['large','normal','small'].includes(p.density)?p.density:'normal',font:Number.isInteger(p.font)?Math.min(26,Math.max(10,p.font)):16,width:['full','normal','narrow'].includes(p.width)?p.width:'full',spacing:['tight','normal','wide'].includes(p.spacing)?p.spacing:'normal',favorites:Array.isArray(p.favorites)?p.favorites.filter(validId):[],last:validId(p.last?.id)?{id:p.last.id,anchor:validAnchor(p.last.anchor)?p.last.anchor:null}:null};}catch{return {...defaults};}}
+const prefs=loadPrefs();
+function save(){try{localStorage.setItem(settingsKey,JSON.stringify(prefs));}catch{/* Storage blocked: session-only preference. */}}
+const current={cat:CATEGORY_NAMES[0],type:'Tümü',query:'',scope:'all',favOnly:false,sort:'default'};
+let laws=[],loaded=false,law=null,version=null,anchors=new Map(),navEntries=[],currentAnchor=null,hitGroups=[],hitIndex=0,readToken=0,searchTimer=0,scrollPending=false,loadingList=false,readerReady=false,metaOpen=false;
+const media=matchMedia('(prefers-color-scheme: dark)');
+function theme(){const dark=prefs.theme==='dark'||prefs.theme==='auto'&&media.matches;document.documentElement.dataset.theme=dark?'dark':'light';$('theme-button').textContent=dark?'☀':'☾';document.querySelectorAll('[data-theme-choice]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeChoice===prefs.theme)));}
+theme();media.addEventListener('change',theme);
+$('theme-button').onclick=()=>{const m=$('theme-menu');m.hidden=!m.hidden;$('theme-button').setAttribute('aria-expanded',String(!m.hidden));};
+document.querySelectorAll('[data-theme-choice]').forEach(b=>b.onclick=()=>{prefs.theme=b.dataset.themeChoice;save();theme();$('theme-menu').hidden=true;$('theme-button').setAttribute('aria-expanded','false');});
+document.addEventListener('click',e=>{if(!$('theme-menu').hidden&&!e.target.closest('.theme-wrap')){$('theme-menu').hidden=true;$('theme-button').setAttribute('aria-expanded','false');}});
+function errorMessage(e){return !navigator.onLine?'İnternet bağlantısını kontrol edin.':e?.message==='INTEGRITY'?'Metin bütünlüğü doğrulanamadı. Resmî kaynağı kullanın.':'Mevcut veri veya bağlantı erişilemedi. Lütfen tekrar deneyin.';}
+function status(el,title,detail,retry){el.replaceChildren(node('strong',title),node('div',detail));if(retry){const b=node('button','Tekrar dene','primary');b.onclick=retry;el.append(b);}el.hidden=false;}
+function hideStatus(el){el.hidden=true;el.replaceChildren();}
+const selectLaw='id,title,legislation_number,legislation_type,category,source_url,official_pdf_url,publication_date,entry_into_force,is_active,current_version_id,last_successful_check_at,last_text_change_at,short_title,home_priority,home_layout,home_notice';
+async function getRows(table,params,signal){
+  const url=new URL(supabaseConfig.url+'/rest/v1/'+table);for(const [k,v] of Object.entries(params))url.searchParams.set(k,v);
+  const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),20000);
+  const abort=()=>ctl.abort();signal?.addEventListener('abort',abort,{once:true});
+  try{
+    const r=await fetch(url,{headers:{apikey:supabaseConfig.publishableKey,Accept:'application/json'},signal:ctl.signal,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});
+    if(!r.ok)throw Error('HTTP '+r.status);
+    const data=await r.json();if(!Array.isArray(data))throw Error('Invalid response');return data;
+  }finally{clearTimeout(timer);signal?.removeEventListener('abort',abort);}
+}
+async function allRows(table,params){let out=[],offset=0;const step=200;while(true){const page=await getRows(table,{...params,limit:String(step),offset:String(offset)});out.push(...page);if(page.length<step)return out;offset+=page.length;}}
+function updateFavorites(){
+  $('favorite-count').textContent=String(prefs.favorites.length);
+  $('favorites').setAttribute('aria-pressed',String(current.favOnly));
+  if(law){const selected=prefs.favorites.includes(law.id);$('reader-favorite').textContent=selected?'★':'☆';$('reader-favorite').setAttribute('aria-pressed',String(selected));$('reader-favorite').setAttribute('aria-label',selected?'Favorilerden çıkar':'Favorilere ekle');}
+}
+function toggleFavorite(id,button){const i=prefs.favorites.indexOf(id);if(i>=0)prefs.favorites.splice(i,1);else prefs.favorites.push(id);save();updateFavorites();if(!$('library').hidden){if(current.favOnly)renderList();else if(button){const active=prefs.favorites.includes(id);button.textContent=active?'★':'☆';button.setAttribute('aria-pressed',String(active));button.setAttribute('aria-label',active?'Favorilerden çıkar':'Favorilere ekle');}}}
+function menuButton(label,active,fn){const b=node('button',label);b.type='button';b.setAttribute('aria-pressed',String(active));b.onclick=fn;return b;}
+function renderMenus(){
+  const cats=[...CATEGORY_NAMES,...new Set(laws.map(l=>categoryOf(l.category)).filter(c=>!CATEGORY_NAMES.includes(c)))];
+  $('categories').replaceChildren(...cats.map(c=>menuButton(c,!current.favOnly&&current.cat===c,()=>{current.cat=c;current.favOnly=false;current.type='Tümü';current.query='';$('library-search').value='';renderList();})));
+  const scopeLaws=laws.filter(l=>current.favOnly?prefs.favorites.includes(l.id):current.query.trim()&&current.scope==='all'?true:categoryOf(l.category)===current.cat);
+  const extra=[...new Set(scopeLaws.map(l=>typeOf(l.legislation_type)).filter(t=>t&&!BASE_TYPES.includes(t)))].sort((a,b)=>a.localeCompare(b,'tr'));
+  const types=['Tümü',...BASE_TYPES,...extra];
+  if(!types.includes(current.type))current.type='Tümü';
+  $('types').replaceChildren(...types.map(t=>menuButton(t,current.type===t,()=>{current.type=t;renderList();})));
+}
+function docIcon(type){const ns='http://www.w3.org/2000/svg';const svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('class','doc-icon');svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','1.6');svg.setAttribute('aria-hidden','true');const p=document.createElementNS(ns,'path');p.setAttribute('d',type==='Kanun'?'M12 3v18M5 21h14M4 7h16M6 7 2 15h8L6 7Zm12 0-4 8h8l-4-8Z':'M6 2h8l4 4v16H6zM14 2v5h4M9 11h6M9 15h6M9 19h4');svg.append(p);return svg;}
+const REVIEW_SUFFIX=' — KONTROL BEKLİYOR';
+const markedReview=l=>typeof l?.title==='string'&&l.title.endsWith(REVIEW_SUFFIX);
+const pendingReview=l=>markedReview(l)&&!['normal','annex'].includes(l.home_notice);
+const displayTitle=l=>markedReview(l)?l.title.slice(0,-REVIEW_SUFFIX.length):l.title;
+const cardTitle=l=>l.short_title?.trim()||displayTitle(l);
+function setReviewWarning(l,v){
+  const el=$('review-warning'),data=v?.verification_details||{};
+  const pending=pendingReview(l)||(!['normal','annex'].includes(l.home_notice)&&data.review_status==='pending');
+  el.hidden=!pending;el.replaceChildren();
+  if(pending){el.append(node('strong','Kontrol bekliyor'),node('div',typeof data.review_reason==='string'&&data.review_reason?data.review_reason:'Bu kayıt kontrolü tamamlanmadan, kullanıcının onayıyla inceleme amacıyla eklenmiştir.'),node('div','Kesin uygulamadan önce resmî kaynağı esas alın.'));}
+}
+function makeCard(l){
+  const c=node('article',undefined,'law-card');if(l.home_layout==='list')c.dataset.layout='list';const top=node('div',undefined,'card-top');top.append(docIcon(typeOf(l.legislation_type)));
+  const selected=prefs.favorites.includes(l.id),star=node('button',selected?'★':'☆','star');star.type='button';star.setAttribute('aria-label',selected?'Favorilerden çıkar':'Favorilere ekle');star.setAttribute('aria-pressed',String(selected));star.onclick=()=>toggleFavorite(l.id,star);top.append(star);
+  const b=node('button',cardTitle(l),'card-open');b.title=displayTitle(l);b.type='button';b.onclick=()=>openLaw(l);c.append(top,b,node('div',[typeOf(l.legislation_type),l.legislation_number].filter(Boolean).join(' · '),'card-meta'),node('div',l.category||'Kategorisiz','card-category'));if(pendingReview(l)){c.dataset.review='pending';c.append(node('div','Kontrol bekliyor','card-review'));}return c;
+}
+function clearFilters(){current.type='Tümü';current.query='';current.favOnly=false;current.scope='all';current.sort='default';$('library-search').value='';$('sort').value='default';document.querySelector('[name=scope][value=all]').checked=true;renderList();}
+function renderList(){
+  renderMenus();updateFavorites();$('section-title').textContent=current.favOnly?'Favorilerim':current.query.trim()&&current.scope==='all'?'Arama sonuçları':current.cat;
+  $('clear-filters').hidden=!current.query&&!current.favOnly&&current.type==='Tümü'&&current.sort==='default'&&current.scope==='all';
+  $('cards').dataset.density=prefs.density;
+  if(!loaded)return;
+  const results=filterLaws(laws,{...current,favorites:prefs.favorites});
+  $('count').textContent=results.length+' mevzuat';$('cards').replaceChildren(...results.map(makeCard));
+  if(!results.length)status($('library-status'),current.query?'Mevzuat bulunamadı':current.favOnly?'Favori mevzuat bulunmuyor':'Bu bölümde henüz mevzuat bulunmuyor',current.query?'Arama ifadenizi veya filtrelerinizi değiştirin.':current.favOnly?'Kartlardaki yıldızla favori ekleyebilirsiniz.':'Diğer kategorilerden mevzuat seçebilirsiniz.');
+  else hideStatus($('library-status'));
+}
+async function loadList(){if(loadingList)return;loadingList=true;loaded=false;$('cards').replaceChildren();$('count').textContent='';status($('library-status'),'Mevzuatlar yükleniyor','Lütfen bekleyiniz.');
+  try{laws=(await allRows('legislation',{select:selectLaw,is_active:'eq.true',current_version_id:'not.is.null',order:'title.asc,id.asc'})).filter(l=>validId(l.id)&&validId(l.current_version_id)&&l.is_active===true);loaded=true;renderList();}
+  catch(e){status($('library-status'),'Mevzuatlar yüklenemedi',errorMessage(e),loadList);}finally{loadingList=false;}}
+$('library-search').oninput=e=>{current.query=e.target.value;renderList();};
+document.querySelectorAll('[name=scope]').forEach(r=>r.onchange=()=>{current.scope=r.value;renderList();});
+$('sort').onchange=e=>{current.sort=e.target.value;renderList();};
+$('density').value=prefs.density;$('density').onchange=e=>{prefs.density=e.target.value;save();renderList();};
+$('clear-filters').onclick=clearFilters;
+$('favorites').onclick=()=>{if(!$('reader').hidden)goHome();current.favOnly=!current.favOnly;current.type='Tümü';current.query='';$('library-search').value='';renderList();};
+$('reader-favorite').onclick=()=>law&&toggleFavorite(law.id);
+$('brand').onclick=()=>goHome();$('back').onclick=()=>goHome();
+function goHome(){if(readerReady&&!$('reader').hidden)recordLast();readToken++;readerReady=false;law=null;version=null;clearTimeout(searchTimer);$('reader').hidden=true;$('library').hidden=false;window.scrollTo(0,0);renderList();}
+function dateStr(s){if(!s)return null;const d=new Date(s);return Number.isNaN(+d)?null:d.toLocaleDateString('tr-TR',{timeZone:'Europe/Istanbul'});}
+function sourceLink(label,raw){const url=safeUrl(raw);if(!url)return null;const a=node('a',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;}
+function setSources(l,v){
+  const c=$('sources');c.replaceChildren();
+  for(const [label,value] of [['Resmî kaynak ↗',l.source_url],['Resmî PDF ↗',l.official_pdf_url],['Resmî Word ↗',officialWordUrl(l)]]){
+    const a=sourceLink(label,value);if(a)c.append(a);
+  }
+  if(!v)return;
+  const b=node('button','Sürüm bilgisi');b.type='button';b.setAttribute('aria-expanded',String(metaOpen));b.setAttribute('aria-controls','metadata');
+  b.onclick=()=>{metaOpen=!metaOpen;$('metadata').hidden=!metaOpen;b.setAttribute('aria-expanded',String(metaOpen));};c.append(b);
+  const change=latestGazette($('law-text')),rg=gazetteLink(l,change);
+  if(change){
+    const label='Son değişiklik: '+dateStr(change.date)+' · RG '+change.issue;
+    const a=rg&&sourceLink(label+' ↗',rg.url);
+    if(a){a.title=rg.direct?'Resmî Gazete’de yayımlanan değişiklik metni':'İlgili tarihli Resmî Gazete fihristi';c.append(a);}
+    else c.append(node('span',label));
+  }
+  const entries=[
+    ['Resmî Gazete’de son değişiklik',change?dateStr(change.date)+' · '+change.issue+' sayılı Resmî Gazete':'Kaynak metninde değişiklik kaydı bulunmuyor'],
+    ['Sistem kayıt sürümü',String(v.version_number)],
+    ['Son başarılı kaynak kontrolü',dateStr(l.last_successful_check_at)],
+    ['İlk yayım tarihi',dateStr(l.publication_date)],
+    ['Sistem kayıt yayım tarihi',dateStr(v.published_at)]
+  ];
+  $('metadata').replaceChildren(...entries.filter(x=>x[1]).map(([a,b])=>{const d=node('div');d.append(node('strong',a),node('span',b));return d;}));
+}
+function setAnnexLink(l){
+  const c=$('annex-links');c.replaceChildren();c.hidden=true;
+  if(l.home_notice!=='annex')return;
+  const a=sourceLink('Ekler — resmî mevzuat sayfası ↗',l.source_url);
+  if(!a||!['mevzuat.gov.tr','www.mevzuat.gov.tr'].includes(new URL(a.href).hostname))return;
+  c.append(a);c.hidden=false;
+}
+function applyReadPrefs(){const el=$('law-text');el.style.setProperty('--read-size',prefs.font+'px');el.style.setProperty('--read-spacing',({tight:1.4,normal:1.65,wide:1.95})[prefs.spacing]);el.dataset.width=prefs.width;el.dataset.alignment=previewAlignment;$('font-reset').textContent=String(prefs.font);$('font-minus').disabled=prefs.font<=10;$('font-plus').disabled=prefs.font>=26;$('read-width').value=prefs.width;$('line-spacing').value=prefs.spacing;}
+function keepPosition(callback){if(!readerReady){callback();return;}const anchor=currentAnchor&&anchors.get(currentAnchor);const before=anchor?.getBoundingClientRect().top;callback();if(anchor&&before!==undefined)window.scrollBy(0,anchor.getBoundingClientRect().top-before);}
+function updateRead(fn){keepPosition(()=>{fn();save();applyReadPrefs();});}
+$('font-minus').onclick=()=>updateRead(()=>prefs.font=Math.max(10,prefs.font-1));
+$('font-plus').onclick=()=>updateRead(()=>prefs.font=Math.min(26,prefs.font+1));
+$('font-reset').onclick=()=>updateRead(()=>prefs.font=16);
+$('read-width').onchange=e=>updateRead(()=>prefs.width=e.target.value);
+$('line-spacing').onchange=e=>updateRead(()=>prefs.spacing=e.target.value);
+function updateScrollPadding(){document.documentElement.style.scrollPaddingTop=($('reader-tools').offsetHeight+8)+'px';}
+new ResizeObserver(updateScrollPadding).observe($('reader-tools'));
+function jump(anchor,record=true){const el=anchors.get(anchor);if(!el)return;updateScrollPadding();el.scrollIntoView({block:'start',behavior:'instant'});if(record){currentAnchor=anchor;recordLast();}}
+function recordLast(){if(law&&readerReady){prefs.last={id:law.id,anchor:currentAnchor};save();}}
+function findAnchor(){if(!readerReady||$('reader').hidden)return;const top=$('reader-tools').getBoundingClientRect().bottom+24;let active=navEntries[0]?.anchor||null;for(const e of navEntries){const el=anchors.get(e.anchor);if(el&&el.getBoundingClientRect().top<=top)active=e.anchor;else if(el)break;}if(active!==currentAnchor){currentAnchor=active;recordLast();}}
+window.addEventListener('scroll',()=>{if(!scrollPending){scrollPending=true;requestAnimationFrame(()=>{scrollPending=false;findAnchor();});}},{passive:true});
+let oldWidth=window.innerWidth;window.addEventListener('resize',()=>{if(window.innerWidth===oldWidth)return;oldWidth=window.innerWidth;const a=currentAnchor;if(readerReady&&a)requestAnimationFrame(()=>jump(a));});
+window.addEventListener('orientationchange',()=>{const a=currentAnchor;if(readerReady&&a)setTimeout(()=>jump(a),250);});
+function buildNav(rows){
+  const content=$('law-text');const entries=[];const supplied=new Map(rows.filter(r=>validAnchor(r.article_anchor)).map(r=>[r.article_anchor,r]));
+  // Add section headings and any real article/annex headings absent from parsed DB metadata.
+  let seq=0;
+  for(const el of content.querySelectorAll('p,h1,h2,h3,h4,h5,h6')){
+    const text=el.textContent.trim().replace(/\s+/g,' ');
+    if(!text)continue;
+    const section=/^(?:(?:[\p{L}]+|\d+)\s+(?:BÖLÜM|KISIM|KİTAP|FASIL)|(?:BÖLÜM|KISIM|KİTAP|FASIL)\s+[\p{L}\d]+)$/iu.test(text);
+    const fallback=/^(?:(?:GEÇİCİ|EK|MÜKERRER)\s+)?MADDE\s+\d+[A-Za-z]?(?:\s*\/\s*[A-Za-z\d]+)?\s*[-–—]/iu.exec(text);
+    const annex=/^EK(?:[-\s]+\d+|LER)\b/iu.exec(text);
+    const existing=el.dataset.lawAnchor;
+    if(section||((fallback||annex)&&!existing)){
+      let id=existing||'heading-'+(++seq);while(anchors.has(id)&&!existing)id='heading-'+(++seq);if(!existing){el.id='law-'+id;el.dataset.lawAnchor=id;anchors.set(id,el);}
+      if(section)el.classList.add('section-heading');
+      if(!supplied.has(id))entries.push({anchor:id,label:section?text:(fallback?.[0]||annex?.[0]||text),kind:section?'section':'fallback'});
+    }
+  }
+  for(const r of rows){
+    const el=anchors.get(r.article_anchor);if(!el)continue;
+    const prefix=r.article_kind==='article'?'Madde ':r.article_kind==='temporary_article'?'Geçici Madde ':r.article_kind==='annex'?'Ek ':'';
+    const num=r.article_number??'',t=r.article_title??'';
+    const label=prefix+num+(t&&t!==num?' – '+t:'');
+    entries.push({anchor:r.article_anchor,label,kind:r.article_kind});
+    if(['article','temporary_article'].includes(r.article_kind)){
+      const prev=el.previousElementSibling;
+      if(prev&&t&&normalizeText(prev.textContent)===normalizeText(t))prev.classList.add('article-heading');
+    }
+  }
+  entries.sort((a,b)=>anchors.get(a.anchor).compareDocumentPosition(anchors.get(b.anchor))&Node.DOCUMENT_POSITION_FOLLOWING?-1:1);
+  navEntries=entries;
+}
+async function checkHash(v){if(!v.sha256_hex||!globalThis.crypto?.subtle)throw Error('INTEGRITY');const bytes=new TextEncoder().encode(v.full_html);const result=await crypto.subtle.digest('SHA-256',bytes);const hex=Array.from(new Uint8Array(result),n=>n.toString(16).padStart(2,'0')).join('');if(hex!==v.sha256_hex)throw Error('INTEGRITY');}
+function resetSearch(){clearTimeout(searchTimer);$('text-search').value='';$('hit-count').textContent='';$('match-nav').hidden=true;hitGroups=[];hitIndex=0;clearHighlights($('law-text'));}
+async function openLaw(l,startAnchor){
+  const token=++readToken;readerReady=false;law=l;version=null;currentAnchor=null;anchors=new Map();navEntries=[];metaOpen=false;
+  $('library').hidden=true;$('reader').hidden=false;$('read-title').textContent=displayTitle(l);setReviewWarning(l,null);$('annex-links').hidden=true;$('breadcrumb').textContent=categoryOf(l.category)+' / '+typeOf(l.legislation_type);
+  $('metadata').hidden=true;setSources(l,null);$('law-text').replaceChildren();resetSearch();applyReadPrefs();updateFavorites();window.scrollTo(0,0);status($('reader-status'),'Mevzuat yükleniyor','Resmî metin alınıyor.');
+  try{
+    const [vs,rows]=await Promise.all([getRows('legislation_versions',{select:'id,legislation_id,version_number,full_html,source_text,sha256_hex,publication_status,verified_at,published_at,verification_details',id:'eq.'+l.current_version_id,legislation_id:'eq.'+l.id,publication_status:'eq.published'}),allRows('legislation_articles',{select:'article_number,article_title,article_order,article_kind,article_anchor',version_id:'eq.'+l.current_version_id,legislation_id:'eq.'+l.id,order:'article_order.asc,id.asc'})]);
+    if(token!==readToken)return;
+    const v=vs[0];if(vs.length!==1||!v?.full_html||!v.verified_at||!v.published_at)throw Error('Invalid version');
+    await checkHash(v);if(token!==readToken)return;
+    const safe=sanitizeHtml(v.full_html,l.source_url);
+    if(v.source_text&&normalizeText(safe.fragment.textContent)!==normalizeText(v.source_text))throw Error('INTEGRITY');
+    if(safe.warnings.length)throw Error('INTEGRITY');
+    if(rows.some(r=>!safe.anchors.has(r.article_anchor)))throw Error('INTEGRITY');
+    $('law-text').replaceChildren(safe.fragment);anchors=safe.anchors;version=v;buildNav(rows);setSources(l,v);setReviewWarning(l,v);setAnnexLink(l);hideStatus($('reader-status'));readerReady=true;currentAnchor=navEntries[0]?.anchor||null;updateScrollPadding();
+    if(startAnchor&&anchors.has(startAnchor))requestAnimationFrame(()=>jump(startAnchor));else{recordLast();}
+  }catch(e){if(token!==readToken)return;status($('reader-status'),'Mevzuat görüntülenemedi',errorMessage(e),()=>openLaw(l,startAnchor));}
+}
+function showHit(i,scroll){if(!hitGroups.length)return;hitGroups[hitIndex]?.forEach(m=>m.classList.remove('active-hit'));hitIndex=(i+hitGroups.length)%hitGroups.length;hitGroups[hitIndex].forEach(m=>m.classList.add('active-hit'));$('hit-count').textContent=(hitIndex+1)+'/'+hitGroups.length;if(scroll){hitGroups[hitIndex][0].scrollIntoView({block:'center',behavior:'instant'});}}
+function searchText(){if(!readerReady)return;const q=$('text-search').value.trim();hitGroups=highlightMatches($('law-text'),q);hitIndex=0;$('match-nav').hidden=!hitGroups.length;$('hit-count').textContent=q?(hitGroups.length?'1/'+hitGroups.length:'0 sonuç'):'';if(hitGroups.length)showHit(0,true);}
+$('text-search').oninput=()=>{clearTimeout(searchTimer);searchTimer=setTimeout(searchText,180);};
+$('text-search').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();clearTimeout(searchTimer);if(hitGroups.length)showHit(hitIndex+(e.shiftKey?-1:1),true);else searchText();}};
+$('match-prev').onclick=()=>showHit(hitIndex-1,true);$('match-next').onclick=()=>showHit(hitIndex+1,true);
+$('law-text').onclick=e=>{const a=e.target.closest('a[data-law-link]');if(a){e.preventDefault();jump(a.dataset.lawLink);}};
+function network(){ $('network-status').hidden=navigator.onLine; }window.addEventListener('online',network);window.addEventListener('offline',network);network();
+renderList();loadList();
+
+</script>
 </head>
 <body>
-  <header><div class="wrap brand">MEVZUAT<span>360</span></div></header>
-  <main class="wrap">
-    <section aria-labelledby="welcome">
-      <p class="eyebrow">MEVZUAT KÜTÜPHANESİ</p>
-      <h1 id="welcome">Mevzuata tek noktadan erişim.</h1>
-      <p class="intro">MEVZUAT360'ın altyapı kurulumu devam ediyor. Mevzuat kütüphanesi henüz kullanıma açılmamıştır.</p>
-      <div class="panel">
-        <h2>İlk pilot mevzuat</h2>
-        <p>Fiyat Etiketi Yönetmeliği</p>
-        <a href="https://www.mevzuat.gov.tr/" target="_blank" rel="noopener noreferrer">Resmî mevzuat kaynağı ↗</a>
+<header class="topbar">
+  <div class="top-inner">
+    <button id="brand" class="brand" type="button" aria-label="MEVZUAT360 ana sayfa"><span class="brand-icon" aria-hidden="true">⚖</span><span><strong>MEVZUAT<span>360</span></strong><small>Dijital Mevzuat Kütüphanesi</small></span></button>
+    <div class="top-actions">
+      <button id="favorites" class="top-btn" type="button" title="Favorilerim" aria-label="Favorilerim" aria-pressed="false"><span aria-hidden="true">☆</span><span id="favorite-count">0</span></button>
+      <div class="theme-wrap"><button id="theme-button" class="top-btn" type="button" aria-label="Tema ayarları" aria-expanded="false" aria-controls="theme-menu">☾</button><div id="theme-menu" class="theme-menu" hidden><button data-theme-choice="light" type="button">☀ Açık</button><button data-theme-choice="dark" type="button">☾ Koyu</button><button data-theme-choice="auto" type="button">◐ Otomatik</button></div></div>
+    </div>
+  </div>
+</header>
+<main id="library" class="library">
+  <nav id="categories" class="categories" aria-label="Ana kategoriler"></nav>
+  <div class="container library-content">
+    <nav id="types" class="types" aria-label="Mevzuat türleri"></nav>
+    <div class="search-row"><label class="search-box"><span aria-hidden="true">⌕</span><input id="library-search" type="search" placeholder="Mevzuat adı veya numarası ile ara…" aria-label="Mevzuat ara" autocomplete="off"></label><button id="clear-filters" class="subtle" type="button" hidden>Temizle</button></div>
+    <div class="search-options"><label><input type="radio" name="scope" value="section"> Bu bölümde ara</label><label><input type="radio" name="scope" value="all" checked> Tüm mevzuatta ara</label></div>
+    <div class="result-toolbar"><div><h1 id="section-title">TÜKETİCİ</h1><div id="count" class="muted" aria-live="polite"></div></div><div class="selects"><label>Sıralama<select id="sort"><option value="default">Varsayılan</option><option value="az">A–Z</option><option value="za">Z–A</option></select></label><label>Kart boyutu<select id="density"><option value="large">Büyük</option><option value="normal">Normal</option><option value="small">Küçük</option></select></label></div></div>
+    <div id="library-status" class="status" role="status" hidden></div>
+    <div id="cards" class="card-grid" data-density="normal"></div>
+  </div>
+  <footer class="footer"><div class="container"><span>MEVZUAT360</span><span>V1.0 · 02.01.2027</span></div></footer>
+</main>
+<main id="reader" class="reader" hidden>
+  <div class="container reader-head">
+    <span id="breadcrumb" class="muted"></span>
+    <div class="reader-title"><h1 id="read-title"></h1><button id="reader-favorite" class="star" type="button" aria-label="Favorilere ekle" aria-pressed="false">☆</button></div>
+    <div id="sources" class="sources"></div>
+    <div id="metadata" class="metadata" hidden></div>
+  </div>
+  <div class="reader-tools" id="reader-tools">
+    <div class="container">
+      <div class="read-controls">
+        <button id="back" class="back" type="button">‹ Ana sayfa</button>
+        <div class="font-controls" aria-label="Yazı boyutu"><button id="font-minus" type="button" aria-label="Yazıyı küçült">A−</button><button id="font-reset" type="button" title="Varsayılan yazı boyutu" aria-label="Yazı boyutunu sıfırla">16</button><button id="font-plus" type="button" aria-label="Yazıyı büyüt">A+</button></div>
+        <label class="select-compact"><span class="sr-only">Okuma genişliği</span><select id="read-width"><option value="full">Tam genişlik</option><option value="normal">Normal genişlik</option><option value="narrow">Dar genişlik</option></select></label>
+        <label class="select-compact"><span class="sr-only">Satır aralığı</span><select id="line-spacing"><option value="tight">Sık satır</option><option value="normal">Normal satır</option><option value="wide">Geniş satır</option></select></label>
       </div>
-      <p class="note">Bu sayfa altyapı ve yayın testi içindir; güncel mevzuat metni resmî kaynaktan kontrol edilmelidir.</p>
-    </section>
-  </main>
-  <footer><div class="wrap">MEVZUAT360 · v0.1 · 28.12.2026</div></footer>
+      <div class="search-row reader-search"><label class="search-box"><span aria-hidden="true">⌕</span><input id="text-search" type="search" placeholder="Mevzuat içinde ara…" autocomplete="off" aria-label="Mevzuat metninde ara"></label><span id="hit-count" aria-live="polite" class="hit-count"></span><div id="match-nav" hidden><button id="match-prev" type="button" aria-label="Önceki arama sonucu">↑</button><button id="match-next" type="button" aria-label="Sonraki arama sonucu">↓</button></div></div>
+    </div>
+  </div>
+  <div class="container"><div id="review-warning" class="review-banner" role="status" hidden></div><div id="reader-status" class="status" role="status" hidden></div><article id="law-text" class="law-text" data-width="full"></article><div id="annex-links" class="annex-links" hidden></div></div>
+</main>
+<div id="network-status" role="status" class="network-status" hidden>İnternet bağlantısı yok. Yüklü metni okumaya devam edebilirsiniz.</div>
+<noscript>MEVZUAT360 için JavaScript etkin olmalıdır.</noscript>
 </body>
 </html>
